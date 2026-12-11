@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHOUDHURY ONE</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1a4a;
+  --navy-dark:#061233;
+  --gold:#d4a017;
+  --gold-light:#f0c94a;
+  --bg:#f7f7fa;
+  --card:#ffffff;
+  --text:#0a1a4a;
+  --muted:#6b7280;
+  --border:#e6e6ee;
+  --primary:#0a1a4a;
+  --primary-dark:#061233;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;}
+body,button,input,select{-webkit-user-select:none;-moz-user-select:none;user-select:none;}
+input,textarea{-webkit-user-select:text;user-select:text;}
+button,.nav-item,.account-row,.cat-card,.chat-chip,.lang-item,.code-dd-item,.split-item,.back-ic,.toggle-eye,[onclick]{
+  -webkit-tap-highlight-color:transparent;cursor:pointer;
+}
+button:active,.nav-item:active,.account-row:active,.cat-card:active,.chat-chip:active,.lang-item:active,
+.code-dd-item:active,.back-ic:active,.toggle-eye:active,[onclick]:active{
+  opacity:0.65;transition:opacity 0.08s ease;
+}
+img{-webkit-user-drag:none;user-drag:none;}
+.code-dd-list{scrollbar-width:thin;scrollbar-color:var(--gold) var(--card);}
+.code-dd-list::-webkit-scrollbar{width:5px;}
+.code-dd-list::-webkit-scrollbar-track{background:var(--card);}
+.code-dd-list::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px;}
+.code-dd-list::-webkit-scrollbar-thumb:hover{background:var(--gold-light);}
+html,body{height:100%;width:100%;}
+body{
+  font-family:'Inter', -apple-system, 'Segoe UI', sans-serif;
+  background:#000;
+  color:var(--text);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#app{
+  position:relative;
+  width:100%;
+  height:100%;
+  aspect-ratio:9/16;
+  max-height:100vh;
+  max-height:100dvh;
+  max-width:100vw;
+  margin:0 auto;
+  background:var(--bg);
+  overflow:hidden;
+}
+@media (min-aspect-ratio: 9/16){
+  #app{ width:auto; height:100%; }
+}
+@media (max-aspect-ratio: 9/16){
+  #app{ width:100%; height:auto; }
+}
+.screen{
+  position:absolute;
+  inset:0;
+  display:none;
+  flex-direction:column;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none;}
+.screen.active{display:flex;}
+
+/* ---------- BOOT ---------- */
+#screen-boot{
+  background:var(--navy);
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+}
+.boot-logo{
+  width:100px;height:100px;border-radius:26px;
+  background:var(--gold);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-size:46px;
+  border:3px solid var(--gold-light);
+  animation:pop 0.9s ease;
+}
+@keyframes pop{0%{transform:scale(0.4);opacity:0;}70%{transform:scale(1.08);opacity:1;}100%{transform:scale(1);}}
+.boot-title{margin-top:18px;font-size:22px;font-weight:800;letter-spacing:1px;}
+.boot-spinner{
+  margin-top:28px;width:34px;height:34px;
+  border:3px solid rgba(212,160,23,0.3);
+  border-top-color:var(--gold);border-radius:50%;
+  animation:spin 0.8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ---------- LOGIN / SIGNUP ---------- */
+#screen-login,#screen-otp{
+  padding:36px 26px 24px;
+  justify-content:flex-start;
+  gap:0;
+  height:100%;
+}
+.login-form-wrap{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.login-spacer{flex:1;min-height:12px;}
+.login-logo{
+  width:60px;height:60px;border-radius:16px;
+  background:var(--navy);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin:0 auto 14px;
+  border:2px solid var(--gold);
+}
+.login-brand{text-align:center;font-size:22px;font-weight:800;margin-bottom:4px;}
+.login-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:28px;}
+.field{margin-bottom:16px;}
+.field label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px;font-weight:600;}
+.field-input{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:12px;
+  height:48px;padding:0 14px;box-sizing:border-box;
+  transition:border-color 0.15s ease;
+}
+.field-input:focus-within{ border-color:var(--navy); }
+.field-input.shake{animation:shake 0.4s ease;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  50%{transform:translateX(5px);}
+  75%{transform:translateX(-3px);}
+}
+.field-input i{color:var(--muted);width:16px;text-align:center;font-size:14px;}
+.toggle-eye{cursor:pointer;transition:transform 0.15s ease;}
+.toggle-eye:active{transform:scale(0.85);}
+.field-input input{
+  border:none;outline:none;background:transparent;
+  flex:1;font-size:14px;color:var(--text);
+}
+.field-input input.code-input{
+  flex:0 0 42px;width:42px;
+}
+.field-input .code-sep{
+  width:1px;align-self:stretch;background:var(--border);margin:0 2px;
+}
+.field-select{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:12px;
+  height:48px;padding:0 14px;box-sizing:border-box;
+  position:relative;
+}
+.field-select select{
+  border:none;outline:none;background:transparent;
+  flex:1;font-size:14px;color:var(--text);appearance:none;cursor:pointer;
+}
+.field-select i.fa-chevron-down{font-size:11px;color:var(--muted);}
+.btn-primary{
+  width:100%;height:48px;padding:0;border:none;box-sizing:border-box;
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--navy);color:#fff;font-size:15px;font-weight:700;
+  margin-top:4px;cursor:pointer;
+}
+.btn-primary:active{background:var(--navy-dark);}
+.btn-link{
+  width:100%;background:none;border:none;color:var(--muted);
+  font-size:13px;padding:12px;cursor:pointer;
+}
+.version-tag{text-align:center;color:var(--muted);font-size:11px;margin-top:14px;}
+.otp-boxes{display:flex;gap:10px;justify-content:center;margin:0 0 20px;}
+.otp-boxes input{
+  width:48px;height:56px;text-align:center;font-size:20px;font-weight:700;
+  border:1.5px solid var(--border);border-radius:12px;
+  background:var(--card);color:var(--text);outline:none;
+  transition:border-color 0.15s ease;
+}
+.otp-boxes input:focus{border-color:var(--navy);}
+.otp-boxes input.filled{border-color:var(--navy);}
+.resend-row{text-align:center;font-size:13px;color:var(--muted);margin-top:4px;}
+.resend-row a{color:var(--navy);font-weight:700;cursor:pointer;text-decoration:none;}
+.resend-row a.disabled{color:var(--muted);pointer-events:none;}
+
+/* ---------- COUNTRY CODE DROPDOWN ---------- */
+.code-dd-wrap{position:relative;}
+.code-dd-btn{cursor:pointer;}
+.code-dd-list{
+  position:absolute;top:calc(100% + 6px);left:0;
+  background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+  box-shadow:0 8px 24px rgba(10,26,74,0.15);
+  width:230px;height:132px;max-height:132px;overflow-y:auto;overflow-x:hidden;
+  z-index:30;display:none;padding:6px;
+}
+.code-dd-list.active{display:block;}
+.code-dd-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 10px;border-radius:8px;cursor:pointer;font-size:13px;
+}
+.code-dd-item:hover{background:var(--bg);}
+.code-dd-item .flag{font-size:16px;}
+.code-dd-item .cname{flex:1;color:var(--text);}
+.code-dd-item .ccode{color:var(--muted);font-weight:600;}
+
+/* ---------- POPUP / MODAL ---------- */
+.overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.5);
+  display:none;align-items:center;justify-content:center;z-index:50;padding:24px;
+}
+.overlay.active{display:flex;}
+.modal{
+  background:var(--card);border-radius:18px;padding:24px 20px;
+  width:100%;max-width:340px;text-align:center;
+}
+.modal i.modal-icon{font-size:38px;color:var(--primary);margin-bottom:12px;}
+.modal h3{font-size:17px;margin-bottom:8px;}
+.modal p{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.5;}
+.modal-btns{display:flex;flex-direction:column;gap:10px;}
+.modal-btns button{
+  padding:12px;border-radius:10px;border:none;font-size:14px;font-weight:600;cursor:pointer;
+}
+.mbtn-primary{background:var(--primary);color:#fff;}
+.mbtn-secondary{background:var(--bg);color:var(--text);border:1px solid var(--border) !important;}
+.mbtn-ghost{background:none;color:var(--muted);}
+
+.lang-list{display:flex;flex-direction:column;gap:10px;margin:18px 0;}
+.lang-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px;border:1px solid var(--border);border-radius:12px;cursor:pointer;
+  background:var(--bg);
+}
+.lang-item.selected{border-color:var(--primary);background:rgba(230,57,70,0.08);}
+.lang-item span{font-weight:600;}
+.lang-item i{color:var(--primary);visibility:hidden;}
+.lang-item.selected i{visibility:visible;}
+
+/* ---------- HOME ---------- */
+#screen-home{padding:0;}
+.home-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));
+  background:var(--card);border-bottom:1px solid var(--border);
+}
+.home-header-left{display:flex;align-items:center;gap:10px;}
+.header-logo{
+  width:42px;height:42px;border-radius:12px;background:var(--navy);
+  color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;
+  border:1.5px solid var(--gold);
+}
+.greet-time{font-size:11px;color:var(--muted);}
+.greet-name{font-size:15px;font-weight:800;}
+.home-header-right{display:flex;gap:16px;font-size:20px;color:var(--text);position:relative;}
+.badge{
+  position:absolute;top:-6px;right:-8px;background:var(--gold);color:var(--navy);
+  font-size:9px;border-radius:50%;width:15px;height:15px;display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+.search-wrap{padding:12px 16px;background:var(--card);}
+.search-bar{
+  display:flex;align-items:center;gap:10px;background:var(--bg);
+  border:1px solid var(--border);border-radius:12px;padding:11px 14px;
+}
+.search-bar i{color:var(--muted);}
+.search-bar input{border:none;background:none;outline:none;flex:1;color:var(--text);font-size:13px;}
+.home-scroll{padding:14px 16px 90px;scrollbar-width:none;}
+.home-scroll::-webkit-scrollbar{display:none;}
+.banner-main{
+  width:100%;height:150px;border-radius:14px;
+  background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--text);
+  font-weight:700;font-size:16px;margin-bottom:14px;position:relative;overflow:hidden;
+}
+.banner-main span.sub{position:absolute;bottom:12px;left:16px;font-size:11px;font-weight:400;color:var(--muted);}
+.banner-split{display:flex;gap:10px;margin-bottom:18px;}
+.split-item{
+  flex:1;background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:14px 8px;text-align:center;
+}
+.split-item i{font-size:20px;color:var(--gold);margin-bottom:6px;display:block;}
+.split-item span{font-size:11px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.section-title{font-size:15px;font-weight:700;margin-bottom:10px;}
+.cat-placeholder{
+  padding:30px;text-align:center;color:var(--muted);font-size:12px;
+  border:1px dashed var(--border);border-radius:14px;
+}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:12px;display:flex;flex-direction:column;gap:6px;
+}
+.cat-card i{font-size:20px;color:var(--gold);}
+.cat-card .cat-name{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cat-card .cat-price{font-size:11px;color:var(--muted);}
+
+/* ---------- SIMPLE SCREEN (cart/wishlist/orders/account) ---------- */
+.simple-header{
+  display:flex;align-items:center;gap:12px;
+  padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));
+  background:var(--card);border-bottom:1px solid var(--border);
+}
+.simple-header i.back-ic{font-size:16px;cursor:pointer;color:var(--text);}
+.simple-header h2{font-size:16px;font-weight:800;}
+.simple-body{flex:1;padding:16px;padding-bottom:90px;display:flex;flex-direction:column;scrollbar-width:none;}
+.simple-body::-webkit-scrollbar{display:none;}
+.empty-state{
+  margin:auto;text-align:center;color:var(--muted);
+}
+.empty-state i{font-size:40px;color:var(--border);margin-bottom:12px;display:block;}
+.empty-state h3{font-size:14px;color:var(--text);margin-bottom:4px;}
+.empty-state p{font-size:12px;}
+.account-row{
+  display:flex;align-items:center;gap:12px;height:48px;
+  padding:0 4px;border-bottom:1px solid var(--border);cursor:pointer;box-sizing:border-box;
+}
+.account-row i{width:20px;text-align:center;color:var(--gold);font-size:16px;}
+.account-row span{flex:1;font-size:13.5px;font-weight:600;}
+.account-row i.fa-chevron-right{color:var(--muted);font-size:12px;width:auto;}
+.account-profile{
+  display:flex;align-items:center;gap:12px;padding:6px 4px 18px;
+}
+.account-avatar{
+  width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+  overflow:hidden;flex-shrink:0;
+}
+.account-avatar img{width:100%;height:100%;object-fit:cover;}
+.avatar-pick{
+  width:88px;height:88px;border-radius:50%;background:var(--gold);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:40px;
+  margin:4px auto 6px;position:relative;cursor:pointer;
+}
+.avatar-pick img{width:100%;height:100%;object-fit:cover;border-radius:50%;overflow:hidden;}
+.avatar-pick #avatar-badge-ic{
+  position:absolute;bottom:0;right:0;width:28px;height:28px;line-height:28px;
+  border-radius:50%;text-align:center;
+  background:var(--navy);color:var(--gold);
+  font-size:12px;border:2px solid var(--card);box-sizing:border-box;
+}
+.avatar-pick #avatar-badge-ic.fa-trash{background:var(--navy);color:var(--gold);}
+.editprofile-body{flex:1;padding:36px 26px 24px;display:flex;flex-direction:column;scrollbar-width:none;}
+.editprofile-body::-webkit-scrollbar{display:none;}
+.editprofile-spacer{flex:1;min-height:12px;}
+
+/* bottom sheet */
+.sheet-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.45);
+  display:none;align-items:flex-end;justify-content:center;z-index:60;
+}
+.sheet-overlay.active{display:flex;}
+.sheet{
+  background:var(--card);width:100%;border-radius:18px 18px 0 0;
+  padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));
+}
+.sheet-handle{width:36px;height:4px;background:var(--border);border-radius:3px;margin:4px auto 14px;}
+.sheet-title{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--muted);}
+.sheet-opt{
+  display:flex;align-items:center;gap:14px;padding:14px 4px;cursor:pointer;
+  border-bottom:1px solid var(--border);
+}
+.sheet-opt:last-child{border-bottom:none;}
+.sheet-opt i{width:22px;text-align:center;color:var(--gold);font-size:18px;}
+.sheet-opt span{font-size:14px;font-weight:600;}
+.sheet-opt.danger i, .sheet-opt.danger span{color:#d64545;}
+.sheet-cancel{
+  margin-top:8px;width:100%;padding:13px;border:none;border-radius:12px;
+  background:var(--bg);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;
+}
+
+/* category products sheet */
+.sheet-products{max-height:75vh;display:flex;flex-direction:column;}
+.sheet-cat-header{display:flex;align-items:center;gap:12px;margin-bottom:4px;}
+.sheet-cat-icon{
+  width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.sheet-cat-name{font-size:16px;font-weight:800;color:var(--text);}
+.sheet-cat-desc{font-size:12px;color:var(--muted);margin-top:2px;}
+.sheet-products-list{overflow-y:auto;margin-top:12px;flex:1;scrollbar-width:none;}
+.sheet-products-list::-webkit-scrollbar{display:none;}
+.sheet-products-empty{
+  text-align:center;color:var(--muted);font-size:13px;padding:36px 10px;
+}
+.sheet-products-empty i{font-size:26px;color:var(--border);display:block;margin-bottom:10px;}
+
+/* ---------- CHAT ---------- */
+#screen-chat.active{display:flex;flex-direction:column;}
+.chat-scroll{
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;background:var(--bg);
+  padding:16px;display:flex;flex-direction:column;gap:10px;
+}
+.chat-scroll::-webkit-scrollbar{display:none;}
+.chat-msg{max-width:78%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.4;}
+.chat-msg.bot{background:var(--card);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px;}
+.chat-msg.user{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+.chat-chip-row{
+  display:flex;gap:8px;overflow-x:auto;padding:10px 16px;flex-shrink:0;
+  background:var(--card);border-top:1px solid var(--border);scrollbar-width:none;
+}
+.chat-chip-row::-webkit-scrollbar{display:none;}
+.chat-chip{
+  flex-shrink:0;padding:8px 13px;border-radius:16px;background:var(--bg);
+  border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--navy);
+  white-space:nowrap;cursor:pointer;
+}
+.chat-input-row{
+  display:flex;gap:8px;align-items:center;padding:10px 16px;flex-shrink:0;
+  background:var(--card);border-top:1px solid var(--border);
+}
+.chat-input-row input{
+  flex:1;border:1.5px solid var(--border);border-radius:20px;padding:10px 14px;
+  outline:none;font-size:13px;background:var(--bg);color:var(--text);
+}
+.chat-input-row button{
+  width:40px;height:40px;border-radius:50%;border:none;flex-shrink:0;
+  background:var(--navy);color:var(--gold);font-size:14px;cursor:pointer;
+}
+.chat-realperson-btn{
+  margin:0 16px 14px;padding:12px;border-radius:10px;border:1px solid var(--border);
+  background:var(--card);color:var(--navy);font-size:13px;font-weight:700;
+  cursor:pointer;flex-shrink:0;
+}
+
+/* ---------- FOOTER ---------- */
+.footer-nav{
+  position:sticky;bottom:0;left:0;right:0;
+  display:flex;background:var(--card);border-top:1px solid var(--border);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  z-index:20;flex-shrink:0;
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:9px 0 7px;color:var(--muted);font-size:10px;cursor:pointer;
+}
+.nav-item i{font-size:18px;}
+.nav-item.active{color:var(--primary);}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- BOOT SCREEN -->
+  <div class="screen active" id="screen-boot">
+    <div class="boot-logo"><i class="fa-solid fa-infinity"></i></div>
+    <div class="boot-title">CHOUDHURY ONE</div>
+    <div class="boot-spinner"></div>
+  </div>
+
+  <!-- SIGN UP - single screen -->
+  <div class="screen" id="screen-login">
+    <div onclick="devSkip()" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:999;width:30px;height:30px;border-radius:8px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;border:1px solid var(--gold);"><i class="fa-solid fa-forward"></i></div>
+    <div class="login-logo"><i class="fa-solid fa-infinity"></i></div>
+    <div class="login-brand">CHOUDHURY ONE</div>
+    <div class="login-sub" data-i18n="loginSub">Create your account to get started</div>
+
+    <div class="field">
+      <label data-i18n="fieldFullName">Full Name</label>
+      <div class="field-input">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="input-fullname" data-i18n-ph="phFullName" placeholder="Enter your full name" oninput="checkName(this)" onblur="checkNameCase(this)">
+      </div>
+    </div>
+
+    <div class="field">
+      <label data-i18n="fieldUsername">Username</label>
+      <div class="field-input">
+        <i class="fa-solid fa-at"></i>
+        <input type="text" id="input-username" data-i18n-ph="phUsername" placeholder="Choose a username" oninput="checkUsername(this)">
+      </div>
+    </div>
+
+    <div class="field">
+      <label data-i18n="fieldPassword">Password</label>
+      <div class="field-input">
+        <i class="fa-solid fa-key"></i>
+        <input type="password" id="input-password" data-i18n-ph="phPassword" placeholder="Create a password" oninput="checkPassword(this)">
+        <i class="fa-solid fa-eye toggle-eye" id="eye-icon" onclick="togglePassword()"></i>
+      </div>
+    </div>
+
+    <div class="field">
+      <label data-i18n="fieldPhone">Phone Number</label>
+      <div class="field-input">
+        <i class="fa-solid fa-phone"></i>
+        <div class="code-dd-wrap">
+          <input type="tel" id="input-code" class="code-input" value="+91" inputmode="tel" onfocus="codeFocus(this)" oninput="codeInput(this)" onblur="codeBlur(this)">
+          <div class="code-dd-list" id="code-dd-list"></div>
+        </div>
+        <i class="fa-solid fa-chevron-down code-dd-btn" onclick="openCodeList()"></i>
+        <span class="code-sep"></span>
+        <input type="tel" id="input-phone" data-i18n-ph="phPhone" placeholder="Enter your mobile number" inputmode="numeric" onkeydown="phoneKeydown(event,this)" oninput="phoneInput(event,this)" onpaste="phonePaste(event,this)">
+      </div>
+    </div>
+
+    <div class="login-spacer"></div>
+
+    <button class="btn-primary" onclick="goSignup()" data-i18n="btnContinue">Continue</button>
+    <div class="version-tag">v1.0.0 (beta)</div>
+  </div>
+  <div class="screen" id="screen-otp">
+    <div class="login-logo"><i class="fa-solid fa-shield-halved"></i></div>
+    <div class="login-brand" data-i18n="verifyOtpTitle">VERIFY OTP</div>
+    <div class="login-sub" id="otp-sub" data-i18n="otpSub">Enter the 4-digit code sent to your number</div>
+
+    <div class="otp-boxes">
+      <input maxlength="1" inputmode="text" autocapitalize="characters" oninput="checkOtp(this)">
+      <input maxlength="1" inputmode="text" autocapitalize="characters" oninput="checkOtp(this)">
+      <input maxlength="1" inputmode="text" autocapitalize="characters" oninput="checkOtp(this)">
+      <input maxlength="1" inputmode="text" autocapitalize="characters" oninput="checkOtp(this)">
+    </div>
+
+    <div class="resend-row" id="resend-row" style="text-transform:uppercase;"></div>
+
+    <div class="login-spacer"></div>
+
+    <button class="btn-primary" onclick="verifyOtp()" data-i18n="btnVerifyContinue">Verify &amp; Continue</button>
+    <div class="version-tag">v1.0.0 (demo: use 1234)</div>
+  </div>
+
+  <!-- HOME SCREEN -->
+  <div class="screen" id="screen-home">
+    <div class="home-header">
+      <div class="home-header-left">
+        <div class="header-logo"><i class="fa-solid fa-infinity"></i></div>
+        <div>
+          <div class="greet-time" id="greet-time">Good morning</div>
+          <div class="greet-name" id="greet-name">User</div>
+        </div>
+      </div>
+      <div class="home-header-right">
+        <div style="position:relative;" onclick="goTabByScreen('screen-wishlist')"><i class="fa-regular fa-heart"></i></div>
+        <div style="position:relative;" onclick="goTabByScreen('screen-cart')"><i class="fa-solid fa-cart-shopping"></i></div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" data-i18n-ph="search" placeholder="Search by name or product ID">
+      </div>
+    </div>
+
+    <div class="home-scroll">
+      <div class="banner-main">
+        <span data-i18n="bannerMain">Flat 20% OFF on Your First Order</span>
+        <span class="sub" data-i18n="bannerSub">Use code FIRST20 at checkout</span>
+      </div>
+
+      <div class="banner-split">
+        <div class="split-item"><i class="fa-solid fa-bolt"></i><span data-i18n="freeDelivery">Fast Work</span></div>
+        <div class="split-item"><i class="fa-solid fa-hand-holding-dollar"></i><span data-i18n="easyReturns">Fair Price</span></div>
+        <div class="split-item"><i class="fa-solid fa-headset"></i><span data-i18n="securePay">Direct Help</span></div>
+      </div>
+
+      <div class="section-title" data-i18n="categories">Categories</div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+
+    <div class="footer-nav">
+      <div class="nav-item active" onclick="goTab(this,'screen-home')"><i class="fa-solid fa-house"></i><span data-i18n="navHome">Home</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-orders')"><i class="fa-solid fa-receipt"></i><span data-i18n="navOrders">My Orders</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-chat')"><i class="fa-regular fa-comment-dots"></i><span data-i18n="navChat">Chat</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-account')"><i class="fa-regular fa-user"></i><span data-i18n="navAccount">Account</span></div>
+    </div>
+  </div>
+
+  <!-- CART SCREEN -->
+  <div class="screen" id="screen-cart">
+    <div class="simple-header">
+      <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-home')"></i>
+      <h2 data-i18n="cartTitle">Cart</h2>
+    </div>
+    <div class="simple-body">
+      <div class="empty-state">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <h3 data-i18n="cartEmptyTitle">Your cart is empty</h3>
+        <p data-i18n="cartEmptyDesc">Items you add will show up here</p>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <div class="nav-item" onclick="goTab(this,'screen-home')"><i class="fa-solid fa-house"></i><span data-i18n="navHome">Home</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-orders')"><i class="fa-solid fa-receipt"></i><span data-i18n="navOrders">My Orders</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-chat')"><i class="fa-regular fa-comment-dots"></i><span data-i18n="navChat">Chat</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-account')"><i class="fa-regular fa-user"></i><span data-i18n="navAccount">Account</span></div>
+    </div>
+  </div>
+
+  <!-- WISHLIST SCREEN -->
+  <div class="screen" id="screen-wishlist">
+    <div class="simple-header">
+      <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-home')"></i>
+      <h2 data-i18n="wishlistTitle">Wishlist</h2>
+    </div>
+    <div class="simple-body">
+      <div class="empty-state">
+        <i class="fa-regular fa-heart"></i>
+        <h3 data-i18n="wishlistEmptyTitle">Your wishlist is empty</h3>
+        <p data-i18n="wishlistEmptyDesc">Saved items will show up here</p>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <div class="nav-item" onclick="goTab(this,'screen-home')"><i class="fa-solid fa-house"></i><span data-i18n="navHome">Home</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-orders')"><i class="fa-solid fa-receipt"></i><span data-i18n="navOrders">My Orders</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-chat')"><i class="fa-regular fa-comment-dots"></i><span data-i18n="navChat">Chat</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-account')"><i class="fa-regular fa-user"></i><span data-i18n="navAccount">Account</span></div>
+    </div>
+  </div>
+
+  <!-- MY ORDERS SCREEN -->
+  <div class="screen" id="screen-orders">
+    <div class="simple-header">
+      <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-home')"></i>
+      <h2 data-i18n="ordersTitle">My Orders</h2>
+    </div>
+    <div class="simple-body">
+      <div class="empty-state">
+        <i class="fa-solid fa-receipt"></i>
+        <h3 data-i18n="ordersEmptyTitle">No orders yet</h3>
+        <p data-i18n="ordersEmptyDesc">Your orders will show up here</p>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <div class="nav-item" onclick="goTab(this,'screen-home')"><i class="fa-solid fa-house"></i><span data-i18n="navHome">Home</span></div>
+      <div class="nav-item active" onclick="goTab(this,'screen-orders')"><i class="fa-solid fa-receipt"></i><span data-i18n="navOrders">My Orders</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-chat')"><i class="fa-regular fa-comment-dots"></i><span data-i18n="navChat">Chat</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-account')"><i class="fa-regular fa-user"></i><span data-i18n="navAccount">Account</span></div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT SCREEN -->
+  <div class="screen" id="screen-account">
+    <div class="simple-header">
+      <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-home')"></i>
+      <h2 data-i18n="accountTitle">Account</h2>
+    </div>
+    <div class="simple-body">
+      <div class="account-profile" onclick="openEditProfile()" style="cursor:pointer;">
+        <div class="account-avatar" id="acc-avatar-wrap"><img id="acc-avatar-img" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;"><i class="fa-solid fa-user" id="acc-avatar-icon"></i></div>
+        <div>
+          <div class="greet-name" id="acc-name">User</div>
+          <div class="greet-time" data-i18n="viewEditProfile">View and edit profile</div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="margin-left:auto;color:var(--muted);font-size:12px;"></i>
+      </div>
+      <div class="account-row" onclick="goTabByScreen('screen-orders')"><i class="fa-solid fa-receipt"></i><span data-i18n="navOrders">My Orders</span><i class="fa-solid fa-chevron-right"></i></div>
+      <div class="account-row" onclick="goTabByScreen('screen-wishlist')"><i class="fa-regular fa-heart"></i><span data-i18n="wishlistTitle">Wishlist</span><i class="fa-solid fa-chevron-right"></i></div>
+      <div class="account-row" onclick="goTabByScreen('screen-cart')"><i class="fa-solid fa-cart-shopping"></i><span data-i18n="cartTitle">Cart</span><i class="fa-solid fa-chevron-right"></i></div>
+      <div class="account-row" onclick="showScreen('screen-address')"><i class="fa-solid fa-location-dot"></i><span data-i18n="savedAddresses">Saved Addresses</span><i class="fa-solid fa-chevron-right"></i></div>
+      <div class="account-row" onclick="langFromSettings=true;showModal('modal-language')"><i class="fa-solid fa-language"></i><span data-i18n="language">Language</span><i class="fa-solid fa-chevron-right"></i></div>
+      <div class="account-row" onclick="showScreen('screen-help')"><i class="fa-solid fa-circle-question"></i><span data-i18n="helpSupport">Help &amp; Support</span><i class="fa-solid fa-chevron-right"></i></div>
+      <div class="account-row" onclick="logoutApp()"><i class="fa-solid fa-right-from-bracket"></i><span data-i18n="logout">Logout</span><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+    <div class="footer-nav">
+      <div class="nav-item" onclick="goTab(this,'screen-home')"><i class="fa-solid fa-house"></i><span data-i18n="navHome">Home</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-orders')"><i class="fa-solid fa-receipt"></i><span data-i18n="navOrders">My Orders</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-chat')"><i class="fa-regular fa-comment-dots"></i><span data-i18n="navChat">Chat</span></div>
+      <div class="nav-item active" onclick="goTab(this,'screen-account')"><i class="fa-regular fa-user"></i><span data-i18n="navAccount">Account</span></div>
+    </div>
+  </div>
+
+  <!-- EDIT PROFILE SCREEN -->
+  <div class="screen" id="screen-editprofile">
+    <div class="simple-header">
+      <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-account')"></i>
+      <h2 data-i18n="editProfileTitle">Edit Profile</h2>
+    </div>
+    <div class="editprofile-body">
+      <div class="avatar-pick" onclick="avatarBadgeClick()">
+        <img id="edit-avatar-img" style="display:none;">
+        <i class="fa-solid fa-user" id="edit-avatar-icon"></i>
+        <i class="fa-solid fa-plus" id="avatar-badge-ic"></i>
+      </div>
+      <input type="file" id="avatar-file" accept="image/*" capture="environment" style="display:none;" onchange="pickAvatar(event)">
+      <input type="file" id="avatar-file-gallery" accept="image/*" style="display:none;" onchange="pickAvatar(event)">
+      <div class="field">
+        <label data-i18n="fieldFullName">Full Name</label>
+        <div class="field-input"><i class="fa-regular fa-user"></i><input type="text" id="edit-name" oninput="checkName(this)" onblur="checkNameCase(this)"></div>
+      </div>
+      <div class="field">
+        <label data-i18n="fieldUsername">Username</label>
+        <div class="field-input"><i class="fa-solid fa-at"></i><input type="text" id="edit-username" oninput="checkUsername(this)"></div>
+      </div>
+      <div class="field">
+        <label data-i18n="fieldNewPassword">Change Password</label>
+        <div class="field-input">
+          <i class="fa-solid fa-key"></i>
+          <input type="password" id="edit-password" data-i18n-ph="phNewPassword" placeholder="Enter new password" oninput="checkPassword(this)">
+          <i class="fa-solid fa-eye toggle-eye" id="edit-eye-icon" onclick="togglePassword('edit-password','edit-eye-icon')"></i>
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="fieldPhone">Phone Number</label>
+        <div class="field-input">
+          <i class="fa-solid fa-phone"></i>
+          <div class="code-dd-wrap">
+            <input type="tel" id="edit-code" class="code-input" value="+91" inputmode="tel" onfocus="codeFocus(this)" oninput="codeInput(this)" onblur="codeBlur(this)">
+            <div class="code-dd-list" id="edit-code-dd-list"></div>
+          </div>
+          <i class="fa-solid fa-chevron-down code-dd-btn" onclick="openCodeList('edit-code-dd-list','edit-code')"></i>
+          <span class="code-sep"></span>
+          <input type="tel" id="edit-phone" data-i18n-ph="phPhone" placeholder="Enter your mobile number" inputmode="numeric" onkeydown="phoneKeydown(event,this)" oninput="phoneInput(event,this)" onpaste="phonePaste(event,this)">
+        </div>
+      </div>
+      <div class="editprofile-spacer"></div>
+      <button class="btn-primary" onclick="saveProfile()" data-i18n="btnSaveChanges">Save Changes</button>
+    </div>
+  </div>
+
+  <!-- CUSTOM CAMERA SCREEN -->
+  <div class="screen" id="screen-camera" style="background:#000;">
+    <div style="position:relative;flex:1;display:flex;flex-direction:column;">
+      <video id="camera-video" autoplay playsinline style="width:100%;flex:1;object-fit:cover;background:#000;"></video>
+      <img id="camera-preview" style="display:none;width:100%;flex:1;object-fit:cover;">
+      <div style="position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,0.5);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;" onclick="closeCameraScreen()"><i class="fa-solid fa-xmark"></i></div>
+      <div id="camera-controls" style="padding:22px 0 calc(22px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;background:#000;">
+        <div onclick="capturePhoto()" style="width:66px;height:66px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,0.4);cursor:pointer;"></div>
+      </div>
+      <div id="camera-confirm-controls" style="display:none;padding:18px 24px calc(18px + env(safe-area-inset-bottom,0px));gap:12px;background:#000;">
+        <button class="sheet-cancel" style="flex:1;" onclick="retakePhoto()" data-i18n="retake">Retake</button>
+        <button class="btn-primary" style="flex:1;margin-top:0;" onclick="useCapturedPhoto()" data-i18n="usePhoto">Use Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM GALLERY SCREEN -->
+  <div class="screen" id="screen-gallery">
+    <div class="simple-header">
+      <i class="fa-solid fa-arrow-left back-ic" onclick="closeGalleryScreen()"></i>
+      <h2 data-i18n="choosePhotoTitle">Choose Photo</h2>
+    </div>
+    <div class="simple-body" style="min-height:calc(100% - 1px);">
+      <div style="margin-top:auto;margin-bottom:auto;padding:24px 0;display:flex;flex-direction:column;gap:14px;">
+        <button class="btn-primary" style="margin-top:0;" onclick="document.getElementById('avatar-file-gallery').click()"><i class="fa-solid fa-folder-open" style="margin-right:8px;"></i><span data-i18n="browseGallery">Browse Gallery</span></button>
+        <p style="text-align:center;color:var(--muted);font-size:12px;margin:0;" data-i18n="browseGalleryDesc">Select an image from your device to set as your profile.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY PRODUCTS SHEET -->
+  <div class="sheet-overlay" id="sheet-category">
+    <div class="sheet sheet-products">
+      <div class="sheet-handle"></div>
+      <div class="sheet-cat-header">
+        <div class="sheet-cat-icon"><i id="sheet-cat-icon" class="fa-solid fa-laptop-code"></i></div>
+        <div>
+          <div class="sheet-cat-name" id="sheet-cat-name">Category</div>
+          <div class="sheet-cat-desc" id="sheet-cat-desc">Description</div>
+        </div>
+      </div>
+      <div class="sheet-products-list" id="sheet-products-list"></div>
+      <button class="sheet-cancel" onclick="hideSheet('sheet-category')" data-i18n="close">Close</button>
+    </div>
+  </div>
+
+  <!-- AVATAR BOTTOM SHEET -->
+  <div class="sheet-overlay" id="sheet-avatar">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title" data-i18n="updateProfilePhoto">Update profile photo</div>
+      <div class="sheet-opt" onclick="hideSheet('sheet-avatar');openCameraScreen()"><i class="fa-solid fa-camera"></i><span data-i18n="takePhoto">Take Photo</span></div>
+      <div class="sheet-opt" onclick="hideSheet('sheet-avatar');openGalleryScreen()"><i class="fa-solid fa-image"></i><span data-i18n="chooseFromGallery">Choose from Gallery</span></div>
+      <div class="sheet-opt danger" id="sheet-remove-opt" style="display:none;" onclick="hideSheet('sheet-avatar');showModal('modal-remove-photo')"><i class="fa-solid fa-trash"></i><span data-i18n="removePhoto">Remove Photo</span></div>
+      <button class="sheet-cancel" onclick="hideSheet('sheet-avatar')" data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- REMOVE PHOTO CONFIRM MODAL -->
+  <div class="overlay" id="modal-remove-photo">
+    <div class="modal">
+      <i class="fa-solid fa-trash modal-icon" style="color:#d64545;"></i>
+      <h3 data-i18n="removePhotoTitle">Remove profile photo?</h3>
+      <p data-i18n="removePhotoDesc">Your photo will be removed and your profile picture will be set back to default.</p>
+      <div class="modal-btns">
+        <button class="mbtn-primary" style="background:#d64545;" onclick="confirmRemoveAvatar()" data-i18n="removePhoto">Remove Photo</button>
+        <button class="mbtn-secondary" onclick="hideModal('modal-remove-photo')" data-i18n="cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED ADDRESS LIST SCREEN -->
+  <div class="screen" id="screen-address">
+    <div class="simple-header">
+      <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-account')"></i>
+      <h2 data-i18n="savedAddresses">Saved Addresses</h2>
+    </div>
+    <div class="simple-body">
+      <div id="addr-list-wrap"></div>
+      <div id="addr-empty-state" style="display:none;text-align:center;color:var(--muted);font-size:13px;padding:30px 10px;">
+        <i class="fa-solid fa-location-dot" style="font-size:28px;color:var(--border);display:block;margin-bottom:10px;"></i>
+        No saved addresses yet.
+      </div>
+      <button class="btn-primary" style="margin-top:16px;" onclick="openAddAddress()"><i class="fa-solid fa-plus" style="margin-right:8px;"></i>Add New Address</button>
+    </div>
+  </div>
+
+  <!-- ADD/EDIT ADDRESS FORM SCREEN -->
+  <div class="screen" id="screen-address-form">
+    <div class="simple-header">
+      <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-address')"></i>
+      <h2 id="addr-form-title">Add Address</h2>
+    </div>
+    <div class="simple-body">
+      <button class="btn-primary" id="addr-autodetect-btn" style="background:var(--card);color:var(--navy);border:1.5px solid var(--navy);margin-bottom:18px;" onclick="autoDetectAddress()">
+        <i class="fa-solid fa-location-crosshairs" style="margin-right:8px;"></i><span id="addr-autodetect-label">Auto-detect My Location</span>
+      </button>
+      <div class="field">
+        <label data-i18n="fieldFullName">Full Name</label>
+        <div class="field-input"><i class="fa-regular fa-user"></i><input type="text" id="addr-name" maxlength="50" data-i18n-ph="phName" placeholder="Enter name" oninput="checkName(this)" onblur="checkNameCase(this)"></div>
+      </div>
+      <div class="field">
+        <label data-i18n="fieldPhone">Phone Number</label>
+        <div class="field-input">
+          <i class="fa-solid fa-phone"></i>
+          <div class="code-dd-wrap">
+            <input type="tel" id="addr-code" class="code-input" value="+91" inputmode="tel" onfocus="codeFocus(this)" oninput="codeInput(this)" onblur="codeBlur(this)">
+            <div class="code-dd-list" id="addr-code-dd-list"></div>
+          </div>
+          <i class="fa-solid fa-chevron-down code-dd-btn" onclick="openCodeList('addr-code-dd-list','addr-code')"></i>
+          <span class="code-sep"></span>
+          <input type="tel" id="addr-phone" data-i18n-ph="phPhoneNumber" placeholder="Enter phone number" inputmode="numeric" onkeydown="phoneKeydown(event,this)" oninput="phoneInput(event,this)" onpaste="phonePaste(event,this)">
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="fieldAddress">Address</label>
+        <div class="field-input"><i class="fa-solid fa-location-dot"></i><input type="text" id="addr-line" maxlength="100" data-i18n-ph="phAddressLine" placeholder="House no, street, area" oninput="checkAddrLine(this)"></div>
+      </div>
+      <div class="field">
+        <label data-i18n="fieldCity">City</label>
+        <div class="field-input"><i class="fa-solid fa-city"></i><input type="text" id="addr-city" maxlength="30" data-i18n-ph="phCity" placeholder="Enter city" oninput="checkName(this)"></div>
+      </div>
+      <div class="field">
+        <label data-i18n="fieldPincode">Pincode</label>
+        <div class="field-input"><i class="fa-solid fa-map-pin"></i><input type="tel" id="addr-pin" inputmode="numeric" maxlength="6" data-i18n-ph="phPincode" placeholder="Enter pincode" oninput="checkPincode(this)"></div>
+      </div>
+      <button class="btn-primary" onclick="saveAddress()" data-i18n="btnSaveAddress">Save Address</button>
+    </div>
+  </div>
+
+  <!-- HELP & SUPPORT SCREEN -->
+  <div class="screen" id="screen-help">
+    <div class="simple-header">
+      <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-account')"></i>
+      <h2 data-i18n="helpSupport">Help &amp; Support</h2>
+    </div>
+    <div class="simple-body">
+      <div class="account-row"><i class="fa-solid fa-phone"></i><span><span data-i18n="callUs">Call us</span>: +91 00000 00000</span></div>
+      <div class="account-row"><i class="fa-solid fa-envelope"></i><span>support@choudhuryone.com</span></div>
+      <div class="account-row" onclick="openChat()"><i class="fa-regular fa-comment-dots"></i><span data-i18n="chatWithUs">Chat with us</span><i class="fa-solid fa-chevron-right"></i></div>
+      <div class="account-row"><i class="fa-brands fa-whatsapp"></i><span data-i18n="whatsappSupport">WhatsApp Support</span><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+  </div>
+
+  <!-- CHAT SCREEN -->
+  <div class="screen" id="screen-chat" style="overflow:hidden;">
+    <div class="simple-header">
+      <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-home')"></i>
+      <h2 data-i18n="supportChatTitle">Support Chat</h2>
+      <div style="margin-left:auto;display:flex;gap:14px;font-size:15px;">
+        <i class="fa-solid fa-plus" id="chat-new-ic" onclick="newChat()" title="New chat"></i>
+        <i class="fa-solid fa-trash" id="chat-clear-ic" style="display:none;" onclick="clearChat()" title="Clear chat"></i>
+      </div>
+    </div>
+    <div class="chat-scroll" id="chat-body">
+      <div class="chat-msg bot" data-i18n="chatGreeting">Hi! I'm your AI support assistant. How can I help you today?</div>
+    </div>
+    <div class="chat-chip-row" id="chat-suggest">
+      <div class="chat-chip" data-i18n="chipTrackOrder" onclick="chatSend(t('chipTrackOrder'))">Track my order</div>
+      <div class="chat-chip" data-i18n="chipPricing" onclick="chatSend(t('chipPricing'))">Pricing details</div>
+      <div class="chat-chip" data-i18n="chipRefund" onclick="chatSend(t('chipRefund'))">Refund policy</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" data-i18n-ph="phChatMessage" placeholder="Type your message">
+      <button onclick="chatSendInput()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+    <button class="chat-realperson-btn" onclick="requestRealPerson()" data-i18n="requestRealPerson">Request Real Person</button>
+    <div class="footer-nav">
+      <div class="nav-item" onclick="goTab(this,'screen-home')"><i class="fa-solid fa-house"></i><span data-i18n="navHome">Home</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-orders')"><i class="fa-solid fa-receipt"></i><span data-i18n="navOrders">My Orders</span></div>
+      <div class="nav-item active" onclick="goTab(this,'screen-chat')"><i class="fa-regular fa-comment-dots"></i><span data-i18n="navChat">Chat</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-account')"><i class="fa-regular fa-user"></i><span data-i18n="navAccount">Account</span></div>
+    </div>
+  </div>
+
+  <!-- LOCATION PERMISSION MODAL -->
+  <div class="overlay" id="modal-location">
+    <div class="modal">
+      <i class="fa-solid fa-location-dot modal-icon"></i>
+      <h3 data-i18n="allowLocationTitle">Allow location access?</h3>
+      <p data-i18n="allowLocationDesc">CHOUDHURY ONE needs your location to show nearby deals and accurate delivery.</p>
+      <div class="modal-btns">
+        <button class="mbtn-primary" onclick="locationChoice('while')" data-i18n="allowWhileUsing">Allow while using app</button>
+        <button class="mbtn-secondary" onclick="locationChoice('once')" data-i18n="allowOnce">Allow only this time</button>
+        <button class="mbtn-ghost" onclick="locationChoice('deny')" data-i18n="dontAllow">Don't allow</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATION DENIED MODAL -->
+  <div class="overlay" id="modal-location-denied">
+    <div class="modal">
+      <i class="fa-solid fa-location-crosshairs modal-icon"></i>
+      <h3 data-i18n="locPermNeededTitle">Location permission needed</h3>
+      <p data-i18n="locPermNeededDesc">Without location, nearby deals and delivery accuracy will be limited. You can add it later from Settings.</p>
+      <div class="modal-btns">
+        <button class="mbtn-primary" onclick="locationDeniedOk()" data-i18n="addLater">Add later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANGUAGE MODAL -->
+  <div class="overlay" id="modal-language">
+    <div class="modal">
+      <i class="fa-solid fa-language modal-icon"></i>
+      <h3 data-i18n="chooseLanguageTitle">Choose your language</h3>
+      <p data-i18n="chooseLanguageDesc">Select the language you're comfortable with</p>
+      <div class="lang-list">
+        <div class="lang-item selected" data-lang="en" onclick="selectLang(this)">
+          <span>English (English)</span><i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="lang-item" data-lang="hi" onclick="selectLang(this)">
+          <span>हिन्दी (Hindi)</span><i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="lang-item" data-lang="bn" onclick="selectLang(this)">
+          <span>বাংলা (Bengali)</span><i class="fa-solid fa-circle-check"></i>
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button class="mbtn-primary" onclick="confirmLang()" data-i18n="btnContinue">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALIDATION ERROR MODAL -->
+  <div class="overlay" id="modal-validate">
+    <div class="modal">
+      <i class="fa-solid fa-triangle-exclamation modal-icon"></i>
+      <h3 id="validate-title" style="text-transform:uppercase;">Invalid input</h3>
+      <p id="validate-msg">Please check this field.</p>
+      <div class="modal-btns">
+        <button class="mbtn-primary" onclick="hideModal('modal-validate')" data-i18n="iUnderstood">I understood</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('contextmenu', e=>{
+  if(!['INPUT','TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+});
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e=>{
+  const now = Date.now();
+  if(now - lastTouchEnd <= 300) e.preventDefault();
+  lastTouchEnd = now;
+}, { passive:false });
+
+let fullName = "User";
+let selectedLang = "en";
+let langFromSettings = false;
+
+/* i18n dictionary: en / hi / bn strings, keyed by data-i18n / data-i18n-ph */
+const translations = {
+  en:{
+    loginSub:'Create your account to get started',
+    fieldFullName:'Full Name', fieldUsername:'Username', fieldPassword:'Password',
+    fieldPhone:'Phone Number', fieldAddress:'Address',
+    fieldCity:'City', fieldPincode:'Pincode', fieldNewPassword:'Change Password',
+    phFullName:'Enter your full name', phUsername:'Choose a username', phPassword:'Create a password',
+    phPhone:'Enter your mobile number', phName:'Enter name', phPhoneNumber:'Enter phone number',
+    phAddressLine:'House no, street, area', phCity:'Enter city', phPincode:'Enter pincode',
+    phChatMessage:'Type your message', phNewPassword:'Enter new password',
+    btnContinue:'Continue', btnVerifyContinue:'Verify & Continue', btnSaveChanges:'Save Changes',
+    btnSaveAddress:'Save Address',
+    verifyOtpTitle:'VERIFY OTP',
+    otpSub:'Enter the 4-digit code sent to your number',
+    resendIn:'Resend OTP in', resendNow:'Resend OTP',
+    goodMorning:'Good morning', goodAfternoon:'Good afternoon', goodEvening:'Good evening',
+    search:'Search by name or product ID', categories:'Categories',
+    bannerMain:'Flat 20% OFF on Your First Order', bannerSub:'Use code FIRST20 at checkout',
+    freeDelivery:'Fast Work', easyReturns:'Fair Price', securePay:'Direct Help',
+    navHome:'Home', navOrders:'My Orders', navChat:'Chat', navAccount:'Account',
+    cartTitle:'Cart', cartEmptyTitle:'Your cart is empty', cartEmptyDesc:'Items you add will show up here',
+    wishlistTitle:'Wishlist', wishlistEmptyTitle:'Your wishlist is empty', wishlistEmptyDesc:'Saved items will show up here',
+    ordersTitle:'My Orders', ordersEmptyTitle:'No orders yet', ordersEmptyDesc:'Your orders will show up here',
+    accountTitle:'Account', viewEditProfile:'View and edit profile',
+    savedAddresses:'Saved Addresses', language:'Language', helpSupport:'Help & Support', logout:'Logout',
+    editProfileTitle:'Edit Profile',
+    choosePhotoTitle:'Choose Photo', browseGallery:'Browse Gallery',
+    browseGalleryDesc:'Select an image from your device to set as your profile.',
+    updateProfilePhoto:'Update profile photo', takePhoto:'Take Photo', chooseFromGallery:'Choose from Gallery',
+    removePhoto:'Remove Photo', cancel:'Cancel', retake:'Retake', usePhoto:'Use Photo', close:'Close',
+    noProductsYet:'No products yet', noProductsYetDesc:'Products for this category will appear here soon.',
+    removePhotoTitle:'Remove profile photo?',
+    removePhotoDesc:'Your photo will be removed and your profile picture will be set back to default.',
+    callUs:'Call us', chatWithUs:'Chat with us', whatsappSupport:'WhatsApp Support',
+    supportChatTitle:'Support Chat', chatGreeting:"Hi! I'm your AI support assistant. How can I help you today?",
+    chipTrackOrder:'Track my order', chipPricing:'Pricing details', chipRefund:'Refund policy',
+    requestRealPerson:'Request Real Person',
+    allowLocationTitle:'Allow location access?',
+    allowLocationDesc:'CHOUDHURY ONE needs your location to show nearby deals and accurate delivery.',
+    allowWhileUsing:'Allow while using app', allowOnce:'Allow only this time', dontAllow:"Don't allow",
+    locPermNeededTitle:'Location permission needed',
+    locPermNeededDesc:'Without location, nearby deals and delivery accuracy will be limited. You can add it later from Settings.',
+    addLater:'Add later',
+    chooseLanguageTitle:'Choose your language', chooseLanguageDesc:"Select the language you're comfortable with",
+    iUnderstood:'I understood',
+    catWebDesign:'Web Design', catAppDev:'App Development', catGameDev:'Game Development',
+    catOnlineCourses:'Online Courses', catJobTraining:'Job Training', catBrandIdentity:'Brand Identity',
+    catVideoProduction:'Video Production', catVideoEditing:'Video Editing', catSocialMedia:'Social Media',
+    catContentWriting:'Content Writing', catPptAssignments:'PPT & Assignments', catLogoDesign:'Logo Design',
+    catPhotoShoot:'Photo Shoot', catAiAutomation:'AI Automation'
+  },
+  hi:{
+    loginSub:'शुरू करने के लिए अपना खाता बनाएं',
+    fieldFullName:'पूरा नाम', fieldUsername:'यूज़रनेम', fieldPassword:'पासवर्ड',
+    fieldPhone:'फ़ोन नंबर', fieldAddress:'पता',
+    fieldCity:'शहर', fieldPincode:'पिनकोड', fieldNewPassword:'पासवर्ड बदलें',
+    phFullName:'अपना पूरा नाम दर्ज करें', phUsername:'यूज़रनेम चुनें', phPassword:'पासवर्ड बनाएं',
+    phPhone:'अपना मोबाइल नंबर दर्ज करें', phName:'नाम दर्ज करें', phPhoneNumber:'फ़ोन नंबर दर्ज करें',
+    phAddressLine:'मकान नंबर, सड़क, क्षेत्र', phCity:'शहर दर्ज करें', phPincode:'पिनकोड दर्ज करें',
+    phChatMessage:'अपना संदेश लिखें', phNewPassword:'नया पासवर्ड दर्ज करें',
+    btnContinue:'जारी रखें', btnVerifyContinue:'सत्यापित करें और जारी रखें', btnSaveChanges:'बदलाव सहेजें',
+    btnSaveAddress:'पता सहेजें',
+    verifyOtpTitle:'OTP सत्यापित करें',
+    otpSub:'अपने नंबर पर भेजा गया 4 अंकों का कोड डालें',
+    resendIn:'OTP दोबारा भेजें', resendNow:'OTP दोबारा भेजें',
+    goodMorning:'सुप्रभात', goodAfternoon:'नमस्कार', goodEvening:'शुभ संध्या',
+    search:'नाम या प्रोडक्ट आईडी से खोजें', categories:'श्रेणियाँ',
+    bannerMain:'पहले ऑर्डर पर फ्लैट 20% छूट', bannerSub:'चेकआउट पर कोड FIRST20 का उपयोग करें',
+    freeDelivery:'तेज़ काम', easyReturns:'उचित मूल्य', securePay:'सीधी मदद',
+    navHome:'होम', navOrders:'ऑर्डर', navChat:'चैट', navAccount:'खाता',
+    cartTitle:'कार्ट', cartEmptyTitle:'आपका कार्ट खाली है', cartEmptyDesc:'आपके जोड़े गए आइटम यहाँ दिखाई देंगे',
+    wishlistTitle:'विशलिस्ट', wishlistEmptyTitle:'आपकी विशलिस्ट खाली है', wishlistEmptyDesc:'सहेजे गए आइटम यहाँ दिखाई देंगे',
+    ordersTitle:'मेरे ऑर्डर', ordersEmptyTitle:'अभी तक कोई ऑर्डर नहीं', ordersEmptyDesc:'आपके ऑर्डर यहाँ दिखाई देंगे',
+    accountTitle:'खाता', viewEditProfile:'प्रोफ़ाइल देखें और संपादित करें',
+    savedAddresses:'सहेजे गए पते', language:'भाषा', helpSupport:'सहायता और समर्थन', logout:'लॉगआउट',
+    editProfileTitle:'प्रोफ़ाइल संपादित करें',
+    choosePhotoTitle:'फ़ोटो चुनें', browseGallery:'गैलरी से चुनें',
+    browseGalleryDesc:'अपनी प्रोफ़ाइल के लिए अपने डिवाइस से एक इमेज चुनें।',
+    updateProfilePhoto:'प्रोफ़ाइल फ़ोटो अपडेट करें', takePhoto:'फ़ोटो लें', chooseFromGallery:'गैलरी से चुनें',
+    removePhoto:'फ़ोटो हटाएं', cancel:'रद्द करें', retake:'दोबारा लें', usePhoto:'फ़ोटो इस्तेमाल करें', close:'बंद करें',
+    noProductsYet:'अभी कोई प्रोडक्ट नहीं', noProductsYetDesc:'इस श्रेणी के प्रोडक्ट जल्द ही यहाँ दिखेंगे।',
+    removePhotoTitle:'प्रोफ़ाइल फ़ोटो हटाएं?',
+    removePhotoDesc:'आपकी फ़ोटो हटा दी जाएगी और प्रोफ़ाइल तस्वीर डिफ़ॉल्ट पर वापस सेट हो जाएगी।',
+    callUs:'हमें कॉल करें', chatWithUs:'हमसे चैट करें', whatsappSupport:'व्हाट्सऐप सहायता',
+    supportChatTitle:'सहायता चैट', chatGreeting:'नमस्ते! मैं आपका AI सहायता सहायक हूं। मैं आज आपकी कैसे मदद कर सकता हूं?',
+    chipTrackOrder:'मेरा ऑर्डर ट्रैक करें', chipPricing:'मूल्य विवरण', chipRefund:'रिफंड नीति',
+    requestRealPerson:'वास्तविक व्यक्ति का अनुरोध करें',
+    allowLocationTitle:'लोकेशन एक्सेस की अनुमति दें?',
+    allowLocationDesc:'आस-पास की डील और सटीक डिलीवरी दिखाने के लिए CHOUDHURY ONE को आपकी लोकेशन की आवश्यकता है।',
+    allowWhileUsing:'ऐप उपयोग करते समय अनुमति दें', allowOnce:'केवल इस बार अनुमति दें', dontAllow:'अनुमति न दें',
+    locPermNeededTitle:'लोकेशन अनुमति आवश्यक है',
+    locPermNeededDesc:'लोकेशन के बिना, आस-पास की डील और डिलीवरी सटीकता सीमित रहेगी। आप इसे बाद में सेटिंग्स से जोड़ सकते हैं।',
+    addLater:'बाद में जोड़ें',
+    chooseLanguageTitle:'अपनी भाषा चुनें', chooseLanguageDesc:'वह भाषा चुनें जिसमें आप सहज हैं',
+    iUnderstood:'मैं समझ गया',
+    catWebDesign:'वेब डिज़ाइन', catAppDev:'ऐप डेवलपमेंट', catGameDev:'गेम डेवलपमेंट',
+    catOnlineCourses:'ऑनलाइन कोर्स', catJobTraining:'जॉब ट्रेनिंग', catBrandIdentity:'ब्रांड पहचान',
+    catVideoProduction:'वीडियो प्रोडक्शन', catVideoEditing:'वीडियो एडिटिंग', catSocialMedia:'सोशल मीडिया',
+    catContentWriting:'कंटेंट राइटिंग', catPptAssignments:'PPT और असाइनमेंट', catLogoDesign:'लोगो डिज़ाइन',
+    catPhotoShoot:'फोटो शूट', catAiAutomation:'AI ऑटोमेशन'
+  },
+  bn:{
+    loginSub:'শুরু করতে আপনার অ্যাকাউন্ট তৈরি করুন',
+    fieldFullName:'পুরো নাম', fieldUsername:'ইউজারনেম', fieldPassword:'পাসওয়ার্ড',
+    fieldPhone:'ফোন নম্বর', fieldAddress:'ঠিকানা',
+    fieldCity:'শহর', fieldPincode:'পিনকোড', fieldNewPassword:'পাসওয়ার্ড পরিবর্তন করুন',
+    phFullName:'আপনার পুরো নাম লিখুন', phUsername:'একটি ইউজারনেম বেছে নিন', phPassword:'একটি পাসওয়ার্ড তৈরি করুন',
+    phPhone:'আপনার মোবাইল নম্বর লিখুন', phName:'নাম লিখুন', phPhoneNumber:'ফোন নম্বর লিখুন',
+    phAddressLine:'বাড়ি নম্বর, রাস্তা, এলাকা', phCity:'শহর লিখুন', phPincode:'পিনকোড লিখুন',
+    phChatMessage:'আপনার বার্তা লিখুন', phNewPassword:'নতুন পাসওয়ার্ড লিখুন',
+    btnContinue:'চালিয়ে যান', btnVerifyContinue:'যাচাই করুন ও চালিয়ে যান', btnSaveChanges:'পরিবর্তন সংরক্ষণ করুন',
+    btnSaveAddress:'ঠিকানা সংরক্ষণ করুন',
+    verifyOtpTitle:'OTP যাচাই করুন',
+    otpSub:'আপনার নম্বরে পাঠানো ৪ অঙ্কের কোড লিখুন',
+    resendIn:'OTP আবার পাঠান', resendNow:'OTP আবার পাঠান',
+    goodMorning:'শুভ সকাল', goodAfternoon:'শুভ দুপুর', goodEvening:'শুভ সন্ধ্যা',
+    search:'নাম বা প্রোডাক্ট আইডি দিয়ে খুঁজুন', categories:'ক্যাটাগরি',
+    bannerMain:'প্রথম অর্ডারে ফ্ল্যাট ২০% ছাড়', bannerSub:'চেকআউটে FIRST20 কোড ব্যবহার করুন',
+    freeDelivery:'দ্রুত কাজ', easyReturns:'ন্যায্য মূল্য', securePay:'সরাসরি সহায়তা',
+    navHome:'হোম', navOrders:'অর্ডার', navChat:'চ্যাট', navAccount:'অ্যাকাউন্ট',
+    cartTitle:'কার্ট', cartEmptyTitle:'আপনার কার্ট খালি', cartEmptyDesc:'আপনার যোগ করা আইটেম এখানে দেখা যাবে',
+    wishlistTitle:'উইশলিস্ট', wishlistEmptyTitle:'আপনার উইশলিস্ট খালি', wishlistEmptyDesc:'সংরক্ষিত আইটেম এখানে দেখা যাবে',
+    ordersTitle:'আমার অর্ডার', ordersEmptyTitle:'এখনো কোনো অর্ডার নেই', ordersEmptyDesc:'আপনার অর্ডার এখানে দেখা যাবে',
+    accountTitle:'অ্যাকাউন্ট', viewEditProfile:'প্রোফাইল দেখুন ও সম্পাদনা করুন',
+    savedAddresses:'সংরক্ষিত ঠিকানা', language:'ভাষা', helpSupport:'সাহায্য ও সহায়তা', logout:'লগআউট',
+    editProfileTitle:'প্রোফাইল সম্পাদনা করুন',
+    choosePhotoTitle:'ছবি বেছে নিন', browseGallery:'গ্যালারি থেকে বেছে নিন',
+    browseGalleryDesc:'আপনার প্রোফাইল হিসেবে সেট করতে আপনার ডিভাইস থেকে একটি ছবি বেছে নিন।',
+    updateProfilePhoto:'প্রোফাইল ছবি আপডেট করুন', takePhoto:'ছবি তুলুন', chooseFromGallery:'গ্যালারি থেকে বেছে নিন',
+    removePhoto:'ছবি সরান', cancel:'বাতিল করুন', retake:'আবার তুলুন', usePhoto:'ছবি ব্যবহার করুন', close:'বন্ধ করুন',
+    noProductsYet:'এখনও কোনো পণ্য নেই', noProductsYetDesc:'এই ক্যাটাগরির পণ্য শীঘ্রই এখানে দেখা যাবে।',
+    removePhotoTitle:'প্রোফাইল ছবি সরাবেন?',
+    removePhotoDesc:'আপনার ছবি সরিয়ে ফেলা হবে এবং প্রোফাইল ছবি আবার ডিফল্টে সেট হয়ে যাবে।',
+    callUs:'আমাদের কল করুন', chatWithUs:'আমাদের সাথে চ্যাট করুন', whatsappSupport:'হোয়াটসঅ্যাপ সহায়তা',
+    supportChatTitle:'সহায়তা চ্যাট', chatGreeting:'হাই! আমি আপনার AI সহায়তা সহকারী। আজ আমি আপনাকে কীভাবে সাহায্য করতে পারি?',
+    chipTrackOrder:'আমার অর্ডার ট্র্যাক করুন', chipPricing:'মূল্য বিবরণ', chipRefund:'রিফান্ড নীতি',
+    requestRealPerson:'সরাসরি ব্যক্তির অনুরোধ করুন',
+    allowLocationTitle:'লোকেশন অ্যাক্সেসের অনুমতি দেবেন?',
+    allowLocationDesc:'কাছাকাছি অফার এবং সঠিক ডেলিভারি দেখাতে CHOUDHURY ONE-এর আপনার লোকেশন প্রয়োজন।',
+    allowWhileUsing:'অ্যাপ ব্যবহারের সময় অনুমতি দিন', allowOnce:'শুধু এইবার অনুমতি দিন', dontAllow:'অনুমতি দেবেন না',
+    locPermNeededTitle:'লোকেশন অনুমতি প্রয়োজন',
+    locPermNeededDesc:'লোকেশন ছাড়া, কাছাকাছি অফার ও ডেলিভারির সঠিকতা সীমিত থাকবে। আপনি পরে সেটিংস থেকে এটি যোগ করতে পারেন।',
+    addLater:'পরে যোগ করুন',
+    chooseLanguageTitle:'আপনার ভাষা বেছে নিন', chooseLanguageDesc:'আপনি যে ভাষায় স্বাচ্ছন্দ্য বোধ করেন তা বেছে নিন',
+    iUnderstood:'আমি বুঝেছি',
+    catWebDesign:'ওয়েব ডিজাইন', catAppDev:'অ্যাপ ডেভেলপমেন্ট', catGameDev:'গেম ডেভেলপমেন্ট',
+    catOnlineCourses:'অনলাইন কোর্স', catJobTraining:'জব ট্রেনিং', catBrandIdentity:'ব্র্যান্ড আইডেন্টিটি',
+    catVideoProduction:'ভিডিও প্রোডাকশন', catVideoEditing:'ভিডিও এডিটিং', catSocialMedia:'সোশ্যাল মিডিয়া',
+    catContentWriting:'কন্টেন্ট রাইটিং', catPptAssignments:'PPT ও অ্যাসাইনমেন্ট', catLogoDesign:'লোগো ডিজাইন',
+    catPhotoShoot:'ফটো শুট', catAiAutomation:'AI অটোমেশন'
+  }
+};
+function t(key){
+  const dict = translations[selectedLang] || translations.en;
+  const val = dict[key];
+  if(val !== undefined) return val;
+  return (translations.en[key] !== undefined) ? translations.en[key] : key;
+}
+/* applies selected language to all data-i18n / data-i18n-ph elements */
+function applyLanguage(){
+  document.documentElement.lang = selectedLang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-ph');
+    el.placeholder = t(key);
+  });
+  renderCategories(true);
+  refreshResendRow();
+  setGreeting();
+}
+
+const countryList = [
+  {code:'91', name:'India', flag:'🇮🇳'},
+  {code:'1', name:'USA', flag:'🇺🇸'},
+  {code:'44', name:'UK', flag:'🇬🇧'},
+  {code:'880', name:'Bangladesh', flag:'🇧🇩'},
+  {code:'977', name:'Nepal', flag:'🇳🇵'},
+  {code:'971', name:'UAE', flag:'🇦🇪'},
+  {code:'94', name:'Sri Lanka', flag:'🇱🇰'}
+];
+
+const codeDdListIds = ['code-dd-list','edit-code-dd-list','addr-code-dd-list'];
+let activeCodeInputId = 'input-code';
+function renderCodeList(listId){
+  const list = document.getElementById(listId);
+  if(!list) return;
+  list.innerHTML = countryList.map(c=>
+    `<div class="code-dd-item" onclick="pickCountry('${c.code}')"><span class="flag">${c.flag}</span><span class="cname">${c.name}</span><span class="ccode">+${c.code}</span></div>`
+  ).join('');
+}
+function openCodeList(listId, inputId){
+  listId = listId || 'code-dd-list';
+  inputId = inputId || 'input-code';
+  activeCodeInputId = inputId;
+  codeDdListIds.forEach(id=>{
+    if(id !== listId){ const other = document.getElementById(id); if(other) other.classList.remove('active'); }
+  });
+  const list = document.getElementById(listId);
+  if(list) list.classList.toggle('active');
+}
+function pickCountry(code){
+  codeManual = true;
+  const inp = document.getElementById(activeCodeInputId);
+  if(inp) inp.value = '+' + code;
+  codeDdListIds.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.classList.remove('active');
+  });
+}
+document.addEventListener('click', (e)=>{
+  document.querySelectorAll('.code-dd-wrap').forEach(wrap=>{
+    const btn = wrap.parentElement ? wrap.parentElement.querySelector('.code-dd-btn') : null;
+    if(!wrap.contains(e.target) && e.target !== btn){
+      const list = wrap.querySelector('.code-dd-list');
+      if(list) list.classList.remove('active');
+    }
+  });
+});
+codeDdListIds.forEach(renderCodeList);
+
+let codeManual = false;
+function detectCountryCode(digits){
+  // guess country code from digits typed
+  if(digits.startsWith('880')) return '880';  // Bangladesh
+  if(digits.startsWith('977')) return '977';  // Nepal
+  if(digits.startsWith('971')) return '971';  // UAE
+  if(digits.startsWith('94')) return '94';    // Sri Lanka
+  if(digits.startsWith('44')) return '44';    // UK
+  if(digits.startsWith('1')) return '1';      // USA/Canada
+  if(/^[6-9]/.test(digits)) return '91';      // India
+  return '91';
+}
+function codeFocus(inp){
+  codeManual = true;
+}
+function codeInput(inp){
+  let after = inp.value.replace(/[^0-9+]/g,'');
+  if(!after.startsWith('+')) after = '+' + after.replace(/\+/g,'');
+  else after = '+' + after.slice(1).replace(/\+/g,'');
+  inp.value = after;
+}
+function codeBlur(inp){
+  if(inp.value === '' || inp.value === '+'){
+    codeManual = false;
+    let phoneId = 'input-phone';
+    if(inp.id === 'edit-code') phoneId = 'edit-phone';
+    else if(inp.id === 'addr-code') phoneId = 'addr-phone';
+    const phoneEl = document.getElementById(phoneId);
+    const digits = phoneEl ? (phoneEl.dataset.raw || '') : '';
+    inp.value = '+' + detectCountryCode(digits);
+  }
+}
+function phoneKeydown(e, inp){
+  if(e.key === 'Backspace'){
+    e.preventDefault();
+    let digits = inp.dataset.raw || '';
+    digits = digits.slice(0, -1);
+    renderPhone(inp, digits);
+    return;
+  }
+  const allowedKeys = ['Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Delete','Home','End'];
+  if(allowedKeys.includes(e.key)) return;
+  if(e.ctrlKey || e.metaKey) return;
+  if(e.key.length===1 && !/^[0-9]$/.test(e.key)){
+    e.preventDefault();
+    showValidate('Numbers only', 'Phone number field only accepts digits 0 to 9. No letters or special characters allowed.');
+  }
+}
+function phoneInput(e, inp){
+  const onlyDigit = e.data && /\d/.test(e.data);
+  if(!onlyDigit) return;
+  let digits = inp.dataset.raw || '';
+  digits = (digits + e.data).slice(0,15);
+  renderPhone(inp, digits);
+}
+function phonePaste(e, inp){
+  e.preventDefault();
+  const pasted = (e.clipboardData || window.clipboardData).getData('text');
+  const onlyDigits = pasted.replace(/[^0-9]/g,'');
+  if(onlyDigits.length !== pasted.replace(/\s/g,'').length){
+    showValidate('Numbers only', 'Phone number field only accepts digits 0 to 9. No letters or special characters allowed.');
+  }
+  let digits = (inp.dataset.raw || '') + onlyDigits;
+  digits = digits.slice(0,15);
+  renderPhone(inp, digits);
+}
+function renderPhone(inp, digits){
+  inp.dataset.raw = digits;
+  let grouped = digits.length > 5 ? digits.slice(0,5) + ' ' + digits.slice(5) : digits;
+  inp.value = grouped;
+  if(!codeManual){
+    let codeId = 'input-code';
+    if(inp.id === 'edit-phone') codeId = 'edit-code';
+    else if(inp.id === 'addr-phone') codeId = 'addr-code';
+    const codeEl = document.getElementById(codeId);
+    if(codeEl) codeEl.value = '+' + detectCountryCode(digits);
+  }
+}
+
+function togglePassword(inputId, iconId){
+  const inp = document.getElementById(inputId || 'input-password');
+  const icon = document.getElementById(iconId || 'eye-icon');
+  if(!inp || !icon) return;
+  const isHidden = inp.type === 'password';
+  inp.type = isHidden ? 'text' : 'password';
+  icon.classList.toggle('fa-eye', !isHidden);
+  icon.classList.toggle('fa-eye-slash', isHidden);
+  icon.style.transform = 'scale(0.8)';
+  requestAnimationFrame(()=>{ icon.style.transform = 'scale(1)'; });
+}
+
+function showValidate(title,msg){
+  document.getElementById('validate-title').textContent = title;
+  document.getElementById('validate-msg').textContent = msg;
+  showModal('modal-validate');
+}
+
+function validateName(name){
+  return /^[A-Za-z ]+$/.test(name);
+}
+function validateUsername(u){
+  return /^[a-z0-9,._]+$/.test(u);
+}
+function validatePhone(raw){
+  const digits = raw.length;
+  return digits>=10 && digits<=15;
+}
+
+function checkName(inp){
+  const before = inp.value;
+  const after = before.replace(/[^A-Za-z ]/g,'');
+  if(before !== after){
+    inp.value = after;
+    showValidate('Invalid full name', 'Full name can only have letters and spaces. Numbers and special characters are not allowed.');
+    return;
+  }
+}
+function checkNameCase(inp){
+  const name = inp.value.trim();
+  if(!name.length) return;
+  const words = name.split(/\s+/);
+  const ok = words.every(w => /^[A-Z][a-z]*$/.test(w));
+  if(!ok){
+    showValidate('Fix name', 'Please capitalize the first letter of each name correctly.');
+  }
+}
+function checkUsername(inp){
+  const before = inp.value;
+  let after = before.replace(/[^a-zA-Z0-9,._]/g,'');
+  const hadUpper = /[A-Z]/.test(after);
+  if(hadUpper){
+    after = after.replace(/[A-Z]/g,'');
+    inp.value = after;
+    showValidate('Invalid username', 'Username only supports small letters. Capital letters are not allowed.');
+    return;
+  }
+  if(before !== after){
+    inp.value = after;
+    showValidate('Invalid username', 'Username can only have small letters, numbers, comma (,), underscore (_) and dot (.). No other special characters allowed.');
+  }
+}
+
+function checkPassword(inp){
+  const before = inp.value;
+  const after = before.replace(/\s/g,'');
+  if(before !== after){
+    inp.value = after;
+    showValidate('Invalid password', 'Password cannot contain spaces.');
+  }
+}
+
+function checkPincode(inp){
+  const before = inp.value;
+  let after = before.replace(/[^0-9]/g,'').slice(0,6);
+  if(before !== after){
+    inp.value = after;
+    showValidate('Numbers only', 'Pincode field only accepts digits 0 to 9, max 6 digits.');
+  }
+}
+function checkAddrLine(inp){
+  const before = inp.value;
+  let after = before.replace(/[^A-Za-z0-9,.\-\/ ]/g,'').slice(0,100);
+  if(before !== after){
+    inp.value = after;
+    showValidate('Invalid address', 'Address can only have letters, numbers, spaces and , . - / characters, max 100 characters.');
+  }
+}
+function validateCity(c){
+  return /^[A-Za-z ]+$/.test(c) && c.length<=30;
+}
+function validateAddrLine(l){
+  return /^[A-Za-z0-9,.\-\/ ]+$/.test(l) && l.length<=100;
+}
+function validatePincode(p){
+  return /^[0-9]{4,6}$/.test(p);
+}
+
+function checkOtp(inp){
+  const before = inp.value;
+  let after = before.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  after = after.slice(0,1);
+  if(before !== after){
+    inp.value = after;
+    showValidate('Invalid character', 'OTP field only accepts capital letters A to Z and digits 0 to 9. No special characters allowed.');
+  }
+}
+
+let screenHistory = [];
+function showScreen(id, skipHistory){
+  const current = document.querySelector('.screen.active');
+  if(!skipHistory && current && current.id !== id && current.id !== 'screen-boot'){
+    screenHistory.push(current.id);
+    if(screenHistory.length > 20) screenHistory.shift();
+  }
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id === 'screen-address') renderAddressList();
+}
+function goBack(fallback){
+  const prev = screenHistory.pop();
+  const target = prev || fallback || 'screen-home';
+  showScreen(target, true);
+  syncNav(target);
+}
+function showModal(id){ document.getElementById(id).classList.add('active'); }
+function hideModal(id){ document.getElementById(id).classList.remove('active'); }
+
+// BOOT -> LOGIN after animation
+setTimeout(()=>{ showScreen('screen-login'); }, 1800);
+
+// SIGNUP form -> location popup -> language popup -> OTP
+function goSignup(){
+  const nameEl = document.getElementById('input-fullname');
+  const userEl = document.getElementById('input-username');
+  const passEl = document.getElementById('input-password');
+  const phoneEl = document.getElementById('input-phone');
+
+  const name = nameEl.value.trim();
+  const uname = userEl.value.trim();
+  const pass = passEl.value;
+  const phoneDigits = phoneEl.dataset.raw || '';
+
+  if(!name.length || !validateName(name)){
+    showValidate('Invalid full name', 'Full name can only have letters and spaces. No numbers or special characters allowed.');
+    return;
+  }
+  if(!uname.length || !validateUsername(uname)){
+    showValidate('Invalid username', 'Username can only have small letters, numbers, comma (,), underscore (_) and dot (.). No capital letters or other special characters allowed.');
+    return;
+  }
+  if(!pass.length){
+    showValidate('Password required', 'Please enter a password to continue.');
+    return;
+  }
+  if(!validatePhone(phoneDigits)){
+    showValidate('Invalid phone number', 'Phone number must be between 10 and 15 digits as per global telecom standards.');
+    return;
+  }
+
+  fullName = name;
+  showModal('modal-location');
+}
+function locationChoice(choice){
+  hideModal('modal-location');
+  console.log('location permission:', choice);
+  if(choice === 'deny'){
+    showModal('modal-location-denied');
+    return;
+  }
+  showModal('modal-language');
+}
+function locationDeniedOk(){
+  hideModal('modal-location-denied');
+  showModal('modal-language');
+}
+function selectLang(el){
+  document.querySelectorAll('.lang-item').forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedLang = el.dataset.lang;
+}
+function confirmLang(){
+  hideModal('modal-language');
+  applyLanguage();
+  if(langFromSettings){ langFromSettings = false; return; }
+  sendOtp();
+}
+
+function sendOtp(){
+  document.getElementById('otp-sub').textContent = t('otpSub');
+  document.querySelectorAll('.otp-boxes input').forEach(inp=>{ inp.value=''; inp.classList.remove('filled'); });
+  showScreen('screen-otp');
+  document.querySelectorAll('.otp-boxes input')[0].focus();
+  startResendTimer();
+}
+// otp auto-advance + backspace back + filled style
+document.querySelectorAll('.otp-boxes input').forEach((inp,idx,list)=>{
+  inp.addEventListener('input', ()=>{
+    inp.classList.toggle('filled', inp.value.length===1);
+    if(inp.value.length===1 && idx<list.length-1) list[idx+1].focus();
+  });
+  inp.addEventListener('keydown', (e)=>{
+    if(e.key==='Backspace' && inp.value==='' && idx>0) list[idx-1].focus();
+  });
+});
+
+let resendInterval = null;
+let resendSecondsLeft = 0;
+function renderResendRow(){
+  const row = document.getElementById('resend-row');
+  if(!row) return;
+  if(resendSecondsLeft > 0){
+    row.innerHTML = t('resendIn') + ' <span id="resend-timer">' + resendSecondsLeft + '</span>s';
+  } else {
+    row.innerHTML = '<a onclick="resendOtp()">' + t('resendNow') + '</a>';
+  }
+}
+function refreshResendRow(){
+  // re-render resend row without resetting countdown
+  if(document.getElementById('resend-row')) renderResendRow();
+}
+function startResendTimer(){
+  resendSecondsLeft = 30;
+  clearInterval(resendInterval);
+  renderResendRow();
+  resendInterval = setInterval(()=>{
+    resendSecondsLeft--;
+    const timerEl = document.getElementById('resend-timer');
+    if(timerEl) timerEl.textContent = resendSecondsLeft;
+    if(resendSecondsLeft<=0){
+      clearInterval(resendInterval);
+      renderResendRow();
+    }
+  },1000);
+}
+function resendOtp(){
+  document.querySelectorAll('.otp-boxes input').forEach(inp=>{ inp.value=''; inp.classList.remove('filled'); });
+  document.querySelectorAll('.otp-boxes input')[0].focus();
+  startResendTimer();
+}
+
+function devSkip(){
+  fullName = fullName || 'Test User';
+  screenHistory = [];
+  showScreen('screen-home', true);
+  setGreeting();
+  renderCategories();
+  syncNav('screen-home');
+}
+function verifyOtp(){
+  // demo: accept any 4 digits (or 1234)
+  screenHistory = [];
+  showScreen('screen-home', true);
+  setGreeting();
+  renderCategories();
+  syncNav('screen-home');
+}
+
+const categories = [
+  {key:'catWebDesign', name:'Web Design', price:'₹9,000 - ₹15,000', icon:'fa-solid fa-laptop-code', desc:'Websites built for businesses and individuals.'},
+  {key:'catAppDev', name:'App Development', price:'₹15,000 - ₹25,000', icon:'fa-solid fa-mobile-screen-button', desc:'Android and iOS apps from idea to launch.'},
+  {key:'catGameDev', name:'Game Development', price:'₹10,000 - ₹30,000', icon:'fa-solid fa-gamepad', desc:'2D and 3D games for mobile and PC.'},
+  {key:'catOnlineCourses', name:'Online Courses', price:'₹499 - ₹4,999', icon:'fa-solid fa-graduation-cap', desc:'Learn new skills with structured courses.'},
+  {key:'catJobTraining', name:'Job Training', price:'₹299 - ₹1,999', icon:'fa-solid fa-briefcase', desc:'Career-focused training and placement prep.'},
+  {key:'catBrandIdentity', name:'Brand Identity', price:'₹3,000 - ₹5,000', icon:'fa-solid fa-palette', desc:'Logos, colors and brand guidelines.'},
+  {key:'catVideoProduction', name:'Video Production', price:'₹5,000 - ₹10,000', icon:'fa-solid fa-video', desc:'End-to-end video shoots and production.'},
+  {key:'catVideoEditing', name:'Video Editing', price:'₹1,000 - ₹2,000', icon:'fa-solid fa-film', desc:'Editing and post-production for your footage.'},
+  {key:'catSocialMedia', name:'Social Media', price:'₹2,500 - ₹5,000', icon:'fa-solid fa-bullhorn', desc:'Content and management for social platforms.'},
+  {key:'catContentWriting', name:'Content Writing', price:'₹500 - ₹1,000', icon:'fa-solid fa-pen-nib', desc:'Articles, copy and web content writing.'},
+  {key:'catPptAssignments', name:'PPT & Assignments', price:'₹200 - ₹500', icon:'fa-solid fa-chalkboard', desc:'Presentations and academic assignments.'},
+  {key:'catLogoDesign', name:'Logo Design', price:'₹1,000 - ₹1,500', icon:'fa-solid fa-shapes', desc:'Custom logo design for your brand.'},
+  {key:'catPhotoShoot', name:'Photo Shoot', price:'₹1,500 - ₹3,000', icon:'fa-solid fa-camera', desc:'Professional photography sessions.'},
+  {key:'catAiAutomation', name:'AI Automation', price:'₹5,000 - ₹15,000', icon:'fa-solid fa-robot', desc:'AI-powered tools and workflow automation.'}
+];
+function renderCategories(force){
+  const grid = document.getElementById('cat-grid');
+  if(!grid) return;
+  if(grid.childElementCount && !force) return;
+  grid.innerHTML = categories.map((c,i) => `
+    <div class="cat-card" onclick="openCategorySheet(${i})">
+      <i class="${c.icon}"></i>
+      <div class="cat-name">${t(c.key)}</div>
+      <div class="cat-price">${c.price}</div>
+    </div>
+  `).join('');
+}
+function openCategorySheet(i){
+  const c = categories[i];
+  if(!c) return;
+  document.getElementById('sheet-cat-icon').className = c.icon;
+  document.getElementById('sheet-cat-name').textContent = t(c.key);
+  document.getElementById('sheet-cat-desc').textContent = c.desc;
+  document.getElementById('sheet-products-list').innerHTML = `
+    <div class="sheet-products-empty">
+      <i class="fa-solid fa-box-open"></i>
+      <div>${t('noProductsYet')}</div>
+      <div style="margin-top:4px;">${t('noProductsYetDesc')}</div>
+    </div>`;
+  showSheet('sheet-category');
+}
+
+const navMap = {'screen-home':0,'screen-orders':1,'screen-chat':2,'screen-account':3};
+function syncNav(screenId){
+  const idx = navMap.hasOwnProperty(screenId) ? navMap[screenId] : -1;
+  document.querySelectorAll('.footer-nav').forEach(bar=>{
+    const items = bar.querySelectorAll('.nav-item');
+    items.forEach((n,i)=> n.classList.toggle('active', i===idx));
+  });
+}
+function goTab(el, screenId){
+  showScreen(screenId);
+  syncNav(screenId);
+}
+function goTabByScreen(screenId){
+  showScreen(screenId);
+  syncNav(screenId);
+}
+function backToHome(){
+  screenHistory = [];
+  showScreen('screen-home', true);
+  syncNav('screen-home');
+}
+function logoutApp(){
+  fullName = 'User';
+  profileData = { avatar:'' };
+  document.getElementById('input-fullname').value = '';
+  document.getElementById('input-username').value = '';
+  document.getElementById('input-password').value = '';
+  document.getElementById('input-phone').value = '';
+  document.getElementById('input-phone').dataset.raw = '';
+  document.getElementById('input-code').value = '+91';
+  savedAddresses = [];
+  renderAddressList();
+  ['addr-name','addr-phone','addr-line','addr-city','addr-pin'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.value = '';
+  });
+  syncAvatarEverywhere();
+  screenHistory = [];
+  showScreen('screen-login', true);
+}
+
+function setGreeting(){
+  const h = new Date().getHours();
+  let g = t('goodEvening');
+  if(h < 12) g = t('goodMorning');
+  else if(h < 17) g = t('goodAfternoon');
+  document.getElementById('greet-time').textContent = g;
+  document.getElementById('greet-name').textContent = fullName;
+  const accName = document.getElementById('acc-name');
+  if(accName) accName.textContent = fullName;
+}
+
+let profileData = { avatar:'' };
+
+function openEditProfile(){
+  document.getElementById('edit-name').value = fullName;
+  document.getElementById('edit-username').value = document.getElementById('input-username') ? document.getElementById('input-username').value : '';
+  const srcPhone = document.getElementById('input-phone');
+  const editPhone = document.getElementById('edit-phone');
+  const srcDigits = srcPhone ? (srcPhone.dataset.raw || '') : '';
+  editPhone.dataset.raw = srcDigits;
+  editPhone.value = srcPhone ? srcPhone.value : '';
+  document.getElementById('edit-code').value = document.getElementById('input-code') ? document.getElementById('input-code').value : '+91';
+  const editPass = document.getElementById('edit-password');
+  if(editPass){
+    editPass.value = '';
+    editPass.type = 'password';
+    const editEyeIcon = document.getElementById('edit-eye-icon');
+    if(editEyeIcon){ editEyeIcon.classList.add('fa-eye'); editEyeIcon.classList.remove('fa-eye-slash'); }
+  }
+  const img = document.getElementById('edit-avatar-img');
+  const icon = document.getElementById('edit-avatar-icon');
+  if(profileData.avatar){
+    img.src = profileData.avatar; img.style.display='block'; icon.style.display='none';
+  } else {
+    img.style.display='none'; icon.style.display='block';
+  }
+  updateAvatarBadge();
+  showScreen('screen-editprofile');
+}
+let cameraStream = null;
+let capturedPhotoData = null;
+function openCameraScreen(){
+  showScreen('screen-camera');
+  const video = document.getElementById('camera-video');
+  video.style.display='block';
+  document.getElementById('camera-preview').style.display='none';
+  document.getElementById('camera-controls').style.display='flex';
+  document.getElementById('camera-confirm-controls').style.display='none';
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})
+    .then(stream=>{ cameraStream=stream; video.srcObject=stream; })
+    .catch(()=>{ showValidate('Camera unavailable', 'Could not access camera. Please check permissions or choose from gallery instead.'); closeCameraScreen(); });
+}
+function closeCameraScreen(){
+  if(cameraStream){ cameraStream.getTracks().forEach(t=>t.stop()); cameraStream=null; }
+  goBack('screen-editprofile');
+}
+function capturePhoto(){
+  const video = document.getElementById('camera-video');
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video,0,0);
+  capturedPhotoData = canvas.toDataURL('image/jpeg',0.9);
+  document.getElementById('camera-preview').src = capturedPhotoData;
+  video.style.display='none';
+  document.getElementById('camera-preview').style.display='block';
+  document.getElementById('camera-controls').style.display='none';
+  document.getElementById('camera-confirm-controls').style.display='flex';
+}
+function retakePhoto(){
+  capturedPhotoData = null;
+  document.getElementById('camera-video').style.display='block';
+  document.getElementById('camera-preview').style.display='none';
+  document.getElementById('camera-controls').style.display='flex';
+  document.getElementById('camera-confirm-controls').style.display='none';
+}
+function useCapturedPhoto(){
+  profileData.avatar = capturedPhotoData;
+  const img = document.getElementById('edit-avatar-img');
+  const icon = document.getElementById('edit-avatar-icon');
+  img.src = profileData.avatar; img.style.display='block'; icon.style.display='none';
+  updateAvatarBadge();
+  if(cameraStream){ cameraStream.getTracks().forEach(t=>t.stop()); cameraStream=null; }
+  goBack('screen-editprofile');
+}
+function openGalleryScreen(){ showScreen('screen-gallery'); }
+function closeGalleryScreen(){ goBack('screen-editprofile'); }
+function avatarBadgeClick(){
+  document.getElementById('sheet-remove-opt').style.display = profileData.avatar ? 'flex' : 'none';
+  showSheet('sheet-avatar');
+}
+function showSheet(id){ document.getElementById(id).classList.add('active'); }
+function hideSheet(id){ document.getElementById(id).classList.remove('active'); }
+function updateAvatarBadge(){
+  const badge = document.getElementById('avatar-badge-ic');
+  badge.classList.toggle('fa-plus', !profileData.avatar);
+  badge.classList.toggle('fa-trash', !!profileData.avatar);
+}
+function pickAvatar(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    profileData.avatar = ev.target.result;
+    const img = document.getElementById('edit-avatar-img');
+    const icon = document.getElementById('edit-avatar-icon');
+    img.src = profileData.avatar; img.style.display='block'; icon.style.display='none';
+    updateAvatarBadge();
+    if(document.getElementById('screen-gallery').classList.contains('active')) goBack('screen-editprofile');
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+function confirmRemoveAvatar(){
+  profileData.avatar = '';
+  const img = document.getElementById('edit-avatar-img');
+  const icon = document.getElementById('edit-avatar-icon');
+  img.style.display='none'; icon.style.display='block';
+  updateAvatarBadge();
+  syncAvatarEverywhere();
+  hideModal('modal-remove-photo');
+}
+function syncAvatarEverywhere(){
+  const accImg = document.getElementById('acc-avatar-img');
+  const accIcon = document.getElementById('acc-avatar-icon');
+  if(profileData.avatar){
+    accImg.src = profileData.avatar; accImg.style.display='block'; accIcon.style.display='none';
+  } else {
+    accImg.style.display='none'; accIcon.style.display='block';
+  }
+}
+function saveProfile(){
+  const name = document.getElementById('edit-name').value.trim();
+  const uname = document.getElementById('edit-username').value.trim();
+  const phoneEl = document.getElementById('edit-phone');
+  const phoneDigits = phoneEl.dataset.raw || '';
+  const newPass = document.getElementById('edit-password') ? document.getElementById('edit-password').value : '';
+
+  if(!name.length || !validateName(name)){
+    showValidate('Invalid full name', 'Full name can only have letters and spaces. No numbers or special characters allowed.');
+    return;
+  }
+  if(!uname.length || !validateUsername(uname)){
+    showValidate('Invalid username', 'Username can only have small letters, numbers, comma (,), underscore (_) and dot (.). No capital letters or other special characters allowed.');
+    return;
+  }
+  if(!validatePhone(phoneDigits)){
+    showValidate('Invalid phone number', 'Phone number must be between 10 and 15 digits as per global telecom standards.');
+    return;
+  }
+
+  if(newPass.length){
+    document.getElementById('input-password').value = newPass;
+  }
+  const srcUser = document.getElementById('input-username');
+  if(srcUser) srcUser.value = uname;
+  const srcPhone = document.getElementById('input-phone');
+  if(srcPhone){ srcPhone.dataset.raw = phoneDigits; srcPhone.value = phoneEl.value; }
+  const srcCode = document.getElementById('input-code');
+  const editCode = document.getElementById('edit-code');
+  if(srcCode && editCode) srcCode.value = editCode.value;
+
+  fullName = name;
+  setGreeting();
+  syncAvatarEverywhere();
+  showScreen('screen-account');
+}
+
+let savedAddresses = [];
+let editingAddressIndex = -1;
+
+function renderAddressList(){
+  const wrap = document.getElementById('addr-list-wrap');
+  const empty = document.getElementById('addr-empty-state');
+  wrap.innerHTML = '';
+  if(!savedAddresses.length){
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  savedAddresses.forEach((a, i)=>{
+    const row = document.createElement('div');
+    row.className = 'addr-list-item';
+    row.style.cssText = 'display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;cursor:pointer;';
+    row.innerHTML =
+      '<i class="fa-solid fa-location-dot" style="color:var(--navy);margin-top:3px;"></i>'+
+      '<div style="flex:1;font-size:13px;line-height:1.6;">'+
+        '<b>'+a.name+'</b><br>'+(a.code||'+91')+' '+a.phone+'<br>'+a.line+', '+a.city+' - '+a.pin+
+      '</div>'+
+      '<i class="fa-solid fa-chevron-right" style="color:var(--muted);margin-top:3px;"></i>';
+    row.onclick = ()=>openEditAddress(i);
+    wrap.appendChild(row);
+  });
+}
+
+function openAddAddress(){
+  editingAddressIndex = -1;
+  document.getElementById('addr-form-title').textContent = 'Add Address';
+  document.getElementById('addr-name').value = fullName !== 'User' ? fullName : '';
+  const srcPhone = document.getElementById('input-phone');
+  const addrPhone = document.getElementById('addr-phone');
+  const srcDigits = srcPhone ? (srcPhone.dataset.raw || '') : '';
+  addrPhone.dataset.raw = srcDigits;
+  addrPhone.value = srcPhone ? srcPhone.value : '';
+  document.getElementById('addr-code').value = document.getElementById('input-code') ? document.getElementById('input-code').value : '+91';
+  ['addr-line','addr-city','addr-pin'].forEach(id=>{
+    document.getElementById(id).value = '';
+  });
+  resetAutoDetectBtn();
+  showScreen('screen-address-form');
+}
+
+function openEditAddress(i){
+  editingAddressIndex = i;
+  const a = savedAddresses[i];
+  document.getElementById('addr-form-title').textContent = 'Edit Address';
+  document.getElementById('addr-name').value = a.name;
+  const addrPhone = document.getElementById('addr-phone');
+  addrPhone.dataset.raw = a.phone;
+  renderPhone(addrPhone, a.phone);
+  document.getElementById('addr-code').value = a.code || '+91';
+  document.getElementById('addr-line').value = a.line;
+  document.getElementById('addr-city').value = a.city;
+  document.getElementById('addr-pin').value = a.pin;
+  resetAutoDetectBtn();
+  showScreen('screen-address-form');
+}
+
+function resetAutoDetectBtn(){
+  const btn = document.getElementById('addr-autodetect-btn');
+  const label = document.getElementById('addr-autodetect-label');
+  btn.disabled = false;
+  label.textContent = 'Auto-detect My Location';
+}
+
+function autoDetectAddress(){
+  if(!navigator.geolocation){
+    showValidate('Not supported', 'Location detection is not supported on this device.');
+    return;
+  }
+  const btn = document.getElementById('addr-autodetect-btn');
+  const label = document.getElementById('addr-autodetect-label');
+  btn.disabled = true;
+  label.textContent = 'Detecting location...';
+  navigator.geolocation.getCurrentPosition(async (pos)=>{
+    const { latitude, longitude } = pos.coords;
+    try{
+      const res = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+latitude+'&lon='+longitude+'&zoom=18&addressdetails=1');
+      const data = await res.json();
+      const addr = data.address || {};
+      const lineParts = [addr.house_number, addr.road || addr.suburb || addr.neighbourhood].filter(Boolean);
+      document.getElementById('addr-line').value = lineParts.join(', ') || (data.display_name ? data.display_name.split(',')[0] : '');
+      document.getElementById('addr-city').value = addr.city || addr.town || addr.village || addr.county || '';
+      document.getElementById('addr-pin').value = addr.postcode || '';
+    } catch(e){
+      showValidate('Lookup failed', 'Could not fetch address details for your location. Please enter them manually.');
+    } finally {
+      resetAutoDetectBtn();
+    }
+  }, (err)=>{
+    resetAutoDetectBtn();
+    showValidate('Permission denied', 'Please allow location access to auto-detect your address, or enter it manually.');
+  }, { enableHighAccuracy:true, timeout:10000 });
+}
+
+function saveAddress(){
+  const name = document.getElementById('addr-name').value.trim();
+  const phoneEl = document.getElementById('addr-phone');
+  const phone = phoneEl.dataset.raw || '';
+  const code = document.getElementById('addr-code').value.trim() || '+91';
+  const line = document.getElementById('addr-line').value.trim();
+  const city = document.getElementById('addr-city').value.trim();
+  const pin = document.getElementById('addr-pin').value.trim();
+  if(!name || !phone || !line || !city || !pin){
+    showValidate('Missing details', 'Please fill all address fields before saving.');
+    return;
+  }
+  if(!validateName(name)){
+    showValidate('Invalid full name', 'Full name can only have letters and spaces. No numbers or special characters allowed, max 50 characters.');
+    return;
+  }
+  if(!validatePhone(phone)){
+    showValidate('Invalid phone number', 'Phone number must be between 10 and 15 digits as per global telecom standards.');
+    return;
+  }
+  if(!validateAddrLine(line)){
+    showValidate('Invalid address', 'Address can only have letters, numbers, spaces and , . - / characters, max 100 characters.');
+    return;
+  }
+  if(!validateCity(city)){
+    showValidate('Invalid city', 'City can only have letters and spaces, max 30 characters.');
+    return;
+  }
+  if(!validatePincode(pin)){
+    showValidate('Invalid pincode', 'Pincode must be between 4 and 6 digits.');
+    return;
+  }
+  const entry = { name, phone, code, line, city, pin };
+  if(editingAddressIndex >= 0){
+    savedAddresses[editingAddressIndex] = entry;
+  } else {
+    savedAddresses.push(entry);
+  }
+  renderAddressList();
+  showScreen('screen-address');
+}
+
+function openChat(){
+  showScreen('screen-chat');
+}
+function chatAppend(text, who){
+  const body = document.getElementById('chat-body');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + who;
+  div.textContent = text;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+let chatCooldown = false;
+function chatCooldownStart(ms){
+  chatCooldown = true;
+  setTimeout(()=>{ chatCooldown = false; }, ms);
+}
+function chatSend(text){
+  if(chatCooldown) return;
+  chatCooldownStart(2500);
+  chatAppend(text, 'user');
+  setTimeout(()=>{
+    chatAppend('This is a demo reply. Our team will get back with real details soon.', 'bot');
+  }, 500);
+  showClearIcon();
+}
+function showClearIcon(){
+  document.getElementById('chat-new-ic').style.display='none';
+  document.getElementById('chat-clear-ic').style.display='inline-block';
+}
+function showNewIcon(){
+  document.getElementById('chat-new-ic').style.display='inline-block';
+  document.getElementById('chat-clear-ic').style.display='none';
+}
+function chatSendInput(){
+  if(chatCooldown) return;
+  const inp = document.getElementById('chat-input');
+  const val = inp.value.trim();
+  if(!val) return;
+  chatSend(val);
+  inp.value = '';
+}
+function clearChat(){
+  if(chatCooldown) return;
+  chatCooldownStart(2500);
+  document.getElementById('chat-body').innerHTML = '<div class="chat-msg bot">Hi! I\'m your AI support assistant. How can I help you today?</div>';
+  showNewIcon();
+}
+function newChat(){
+  clearChat();
+}
+function requestRealPerson(){
+  if(chatCooldown) return;
+  chatCooldownStart(3000);
+  chatAppend('Request sent. A real support person will join this chat shortly.', 'bot');
+}
+</script>
+</body>
+</html>
