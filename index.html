@@ -804,6 +804,12 @@ body{
         <p style="text-align:center;color:var(--muted);font-size:12px;margin:0;">Save an address to make checkout faster next time.</p>
       </div>
     </div>
+    <div class="footer-nav">
+      <div class="nav-item" onclick="goTab(this,'screen-home')"><i class="fa-solid fa-house"></i><span data-i18n="navHome">Home</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-orders')"><i class="fa-solid fa-receipt"></i><span data-i18n="navOrders">My Orders</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-chat')"><i class="fa-regular fa-comment-dots"></i><span data-i18n="navChat">Chat</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-account')"><i class="fa-regular fa-user"></i><span data-i18n="navAccount">Account</span></div>
+    </div>
   </div>
 
   <!-- ADD/EDIT ADDRESS FORM SCREEN -->
@@ -861,6 +867,12 @@ body{
       <div class="account-row" onclick="openChat()"><i class="fa-regular fa-comment-dots"></i><span data-i18n="chatWithUs">Chat with us</span><i class="fa-solid fa-chevron-right"></i></div>
       <div class="account-row" onclick="showModal('modal-whatsapp')"><i class="fa-brands fa-whatsapp"></i><span data-i18n="whatsappSupport">WhatsApp Support</span><i class="fa-solid fa-chevron-right"></i></div>
     </div>
+    <div class="footer-nav">
+      <div class="nav-item" onclick="goTab(this,'screen-home')"><i class="fa-solid fa-house"></i><span data-i18n="navHome">Home</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-orders')"><i class="fa-solid fa-receipt"></i><span data-i18n="navOrders">My Orders</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-chat')"><i class="fa-regular fa-comment-dots"></i><span data-i18n="navChat">Chat</span></div>
+      <div class="nav-item" onclick="goTab(this,'screen-account')"><i class="fa-regular fa-user"></i><span data-i18n="navAccount">Account</span></div>
+    </div>
   </div>
 
   <!-- CALL US BOTTOM SHEET -->
@@ -892,11 +904,11 @@ body{
   <!-- WHATSAPP CONFIRM MODAL -->
   <div class="overlay" id="modal-whatsapp">
     <div class="modal">
-      <i class="fa-brands fa-whatsapp modal-icon" style="color:#25D366;"></i>
+      <i class="fa-brands fa-whatsapp modal-icon"></i>
       <h3>Open WhatsApp?</h3>
       <p>You'll be taken to WhatsApp to chat with our support team.</p>
       <div class="modal-btns">
-        <button class="mbtn-primary" style="background:#25D366;" onclick="hideModal('modal-whatsapp');window.open('https://wa.me/917005889399','_blank')">Confirm</button>
+        <button class="mbtn-primary" onclick="hideModal('modal-whatsapp');window.open('https://wa.me/917005889399?text='+encodeURIComponent('Hi, I need support with my order.'),'_blank')">Confirm</button>
         <button class="mbtn-secondary" onclick="hideModal('modal-whatsapp')" data-i18n="cancel">Cancel</button>
       </div>
     </div>
