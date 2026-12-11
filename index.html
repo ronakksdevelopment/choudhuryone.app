@@ -643,6 +643,7 @@ body{
     <div class="simple-header">
       <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-home')"></i>
       <h2 data-i18n="accountTitle">Account</h2>
+      <i class="fa-solid fa-expand" style="margin-left:auto;cursor:pointer;" onclick="toggleFullscreen()"></i>
     </div>
     <div class="simple-body">
       <div class="account-profile" onclick="openEditProfile()" style="cursor:pointer;">
@@ -2040,6 +2041,13 @@ function requestRealPerson(){
   if(chatCooldown) return;
   chatCooldownStart(3000);
   chatAppend('Request sent. A real support person will join this chat shortly.', 'bot');
+}
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
 }
 </script>
 </body>
