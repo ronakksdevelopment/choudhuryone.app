@@ -516,10 +516,10 @@ body{
     <div class="login-sub" id="otp-sub" data-i18n="otpSub">Enter the 4-digit code sent to your number</div>
 
     <div class="otp-boxes">
-      <input maxlength="1" inputmode="text" autocapitalize="characters" oninput="checkOtp(this)">
-      <input maxlength="1" inputmode="text" autocapitalize="characters" oninput="checkOtp(this)">
-      <input maxlength="1" inputmode="text" autocapitalize="characters" oninput="checkOtp(this)">
-      <input maxlength="1" inputmode="text" autocapitalize="characters" oninput="checkOtp(this)">
+      <input maxlength="1" inputmode="numeric" pattern="[0-9]" oninput="checkOtp(this)">
+      <input maxlength="1" inputmode="numeric" pattern="[0-9]" oninput="checkOtp(this)">
+      <input maxlength="1" inputmode="numeric" pattern="[0-9]" oninput="checkOtp(this)">
+      <input maxlength="1" inputmode="numeric" pattern="[0-9]" oninput="checkOtp(this)">
     </div>
 
     <div class="resend-row" id="resend-row" style="text-transform:uppercase;"></div>
@@ -796,13 +796,13 @@ body{
       <i class="fa-solid fa-arrow-left back-ic" onclick="goBack('screen-account')"></i>
       <h2 data-i18n="savedAddresses">Saved Addresses</h2>
     </div>
-    <div class="simple-body">
+    <div class="simple-body" style="min-height:calc(100% - 1px);">
       <div id="addr-list-wrap"></div>
-      <div id="addr-empty-state" style="display:none;text-align:center;color:var(--muted);font-size:13px;padding:30px 10px;">
-        <i class="fa-solid fa-location-dot" style="font-size:28px;color:var(--border);display:block;margin-bottom:10px;"></i>
-        No saved addresses yet.
+      <div id="addr-empty-state" style="display:none;flex-direction:column;gap:14px;align-items:center;margin-top:auto;margin-bottom:auto;padding:24px 0;">
+        <p style="text-align:center;color:var(--muted);font-size:13px;margin:0;">No saved addresses yet.</p>
+        <button class="btn-primary" style="margin-top:0;width:100%;" onclick="openAddAddress()"><i class="fa-solid fa-plus" style="margin-right:8px;"></i>Add New Address</button>
+        <p style="text-align:center;color:var(--muted);font-size:12px;margin:0;">Save an address to make checkout faster next time.</p>
       </div>
-      <button class="btn-primary" style="margin-top:16px;" onclick="openAddAddress()"><i class="fa-solid fa-plus" style="margin-right:8px;"></i>Add New Address</button>
     </div>
   </div>
 
@@ -814,7 +814,7 @@ body{
     </div>
     <div class="simple-body">
       <button class="btn-primary" id="addr-autodetect-btn" style="background:var(--card);color:var(--navy);border:1.5px solid var(--navy);margin-bottom:18px;" onclick="autoDetectAddress()">
-        <i class="fa-solid fa-location-crosshairs" style="margin-right:8px;"></i><span id="addr-autodetect-label">Auto-detect My Location</span>
+        <i class="fa-solid fa-location-crosshairs" style="margin-right:8px;"></i><span id="addr-autodetect-label">Auto-detect Location</span>
       </button>
       <div class="field">
         <label data-i18n="fieldFullName">Full Name</label>
@@ -856,10 +856,49 @@ body{
       <h2 data-i18n="helpSupport">Help &amp; Support</h2>
     </div>
     <div class="simple-body">
-      <div class="account-row"><i class="fa-solid fa-phone"></i><span><span data-i18n="callUs">Call us</span>: +91 00000 00000</span></div>
-      <div class="account-row"><i class="fa-solid fa-envelope"></i><span>support@choudhuryone.com</span></div>
+      <div class="account-row" onclick="showSheet('sheet-call')"><i class="fa-solid fa-phone"></i><span><span data-i18n="callUs">Call us</span>: +91 70058 89388</span></div>
+      <div class="account-row" onclick="showSheet('sheet-email')"><i class="fa-solid fa-envelope"></i><span>anurava@movidu.in</span></div>
       <div class="account-row" onclick="openChat()"><i class="fa-regular fa-comment-dots"></i><span data-i18n="chatWithUs">Chat with us</span><i class="fa-solid fa-chevron-right"></i></div>
-      <div class="account-row"><i class="fa-brands fa-whatsapp"></i><span data-i18n="whatsappSupport">WhatsApp Support</span><i class="fa-solid fa-chevron-right"></i></div>
+      <div class="account-row" onclick="showModal('modal-whatsapp')"><i class="fa-brands fa-whatsapp"></i><span data-i18n="whatsappSupport">WhatsApp Support</span><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+  </div>
+
+  <!-- CALL US BOTTOM SHEET -->
+  <div class="sheet-overlay" id="sheet-call">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">+91 70058 89388</div>
+      <div style="display:flex;gap:10px;margin-bottom:6px;">
+        <button class="btn-primary" style="margin-top:0;background:var(--card);color:var(--navy);border:1.5px solid var(--navy);" onclick="copyToClipboard('+917005889388','sheet-call')"><i class="fa-regular fa-copy" style="margin-right:8px;"></i>Copy</button>
+        <button class="btn-primary" style="margin-top:0;" onclick="window.location.href='tel:+917005889388'"><i class="fa-solid fa-phone" style="margin-right:8px;"></i>Open Dialer</button>
+      </div>
+      <button class="sheet-cancel" onclick="hideSheet('sheet-call')" data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- EMAIL US BOTTOM SHEET -->
+  <div class="sheet-overlay" id="sheet-email">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">anurava@movidu.in</div>
+      <div style="display:flex;gap:10px;margin-bottom:6px;">
+        <button class="btn-primary" style="margin-top:0;background:var(--card);color:var(--navy);border:1.5px solid var(--navy);" onclick="copyToClipboard('anurava@movidu.in','sheet-email')"><i class="fa-regular fa-copy" style="margin-right:8px;"></i>Copy</button>
+        <button class="btn-primary" style="margin-top:0;" onclick="window.location.href='mailto:anurava@movidu.in'"><i class="fa-solid fa-envelope" style="margin-right:8px;"></i>Open Email</button>
+      </div>
+      <button class="sheet-cancel" onclick="hideSheet('sheet-email')" data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- WHATSAPP CONFIRM MODAL -->
+  <div class="overlay" id="modal-whatsapp">
+    <div class="modal">
+      <i class="fa-brands fa-whatsapp modal-icon" style="color:#25D366;"></i>
+      <h3>Open WhatsApp?</h3>
+      <p>You'll be taken to WhatsApp to chat with our support team.</p>
+      <div class="modal-btns">
+        <button class="mbtn-primary" style="background:#25D366;" onclick="hideModal('modal-whatsapp');window.open('https://wa.me/917005889388','_blank')">Confirm</button>
+        <button class="mbtn-secondary" onclick="hideModal('modal-whatsapp')" data-i18n="cancel">Cancel</button>
+      </div>
     </div>
   </div>
 
@@ -1375,11 +1414,11 @@ function validatePincode(p){
 
 function checkOtp(inp){
   const before = inp.value;
-  let after = before.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  let after = before.replace(/[^0-9]/g,'');
   after = after.slice(0,1);
   if(before !== after){
     inp.value = after;
-    showValidate('Invalid character', 'OTP field only accepts capital letters A to Z and digits 0 to 9. No special characters allowed.');
+    showValidate('Invalid character', 'OTP field only accepts digits 0 to 9.');
   }
 }
 
@@ -1525,7 +1564,7 @@ function devSkip(){
   syncNav('screen-home');
 }
 function verifyOtp(){
-  // demo: accept any 4 digits (or 1234)
+  // demo: default 1234, accept any 4 digits
   screenHistory = [];
   showScreen('screen-home', true);
   setGreeting();
@@ -1709,6 +1748,14 @@ function avatarBadgeClick(){
 }
 function showSheet(id){ document.getElementById(id).classList.add('active'); }
 function hideSheet(id){ document.getElementById(id).classList.remove('active'); }
+function copyToClipboard(text, sheetId){
+  navigator.clipboard.writeText(text).then(()=>{
+    showValidate('Copied', text + ' copied to clipboard.');
+    if(sheetId) hideSheet(sheetId);
+  }).catch(()=>{
+    showValidate('Copy failed', 'Could not copy to clipboard.');
+  });
+}
 function updateAvatarBadge(){
   const badge = document.getElementById('avatar-badge-ic');
   badge.classList.toggle('fa-plus', !profileData.avatar);
@@ -1792,10 +1839,15 @@ function renderAddressList(){
   const empty = document.getElementById('addr-empty-state');
   wrap.innerHTML = '';
   if(!savedAddresses.length){
-    empty.style.display = 'block';
+    empty.style.display = 'flex';
     return;
   }
   empty.style.display = 'none';
+  const addBtn = document.createElement('button');
+  addBtn.className = 'btn-primary';
+  addBtn.style.marginTop = '16px';
+  addBtn.innerHTML = '<i class="fa-solid fa-plus" style="margin-right:8px;"></i>Add New Address';
+  addBtn.onclick = openAddAddress;
   savedAddresses.forEach((a, i)=>{
     const row = document.createElement('div');
     row.className = 'addr-list-item';
@@ -1809,6 +1861,7 @@ function renderAddressList(){
     row.onclick = ()=>openEditAddress(i);
     wrap.appendChild(row);
   });
+  wrap.appendChild(addBtn);
 }
 
 function openAddAddress(){
@@ -1848,7 +1901,7 @@ function resetAutoDetectBtn(){
   const btn = document.getElementById('addr-autodetect-btn');
   const label = document.getElementById('addr-autodetect-label');
   btn.disabled = false;
-  label.textContent = 'Auto-detect My Location';
+  label.textContent = 'Auto-detect Location';
 }
 
 function autoDetectAddress(){
@@ -1866,8 +1919,8 @@ function autoDetectAddress(){
       const res = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+latitude+'&lon='+longitude+'&zoom=18&addressdetails=1');
       const data = await res.json();
       const addr = data.address || {};
-      const lineParts = [addr.house_number, addr.road || addr.suburb || addr.neighbourhood].filter(Boolean);
-      document.getElementById('addr-line').value = lineParts.join(', ') || (data.display_name ? data.display_name.split(',')[0] : '');
+      const lineParts = [addr.country, addr.state, addr.county || addr.city_district, addr.city || addr.town || addr.village, addr.suburb || addr.neighbourhood || addr.road].filter(Boolean);
+      document.getElementById('addr-line').value = lineParts.join(', ');
       document.getElementById('addr-city').value = addr.city || addr.town || addr.village || addr.county || '';
       document.getElementById('addr-pin').value = addr.postcode || '';
     } catch(e){
